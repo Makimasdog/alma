@@ -8,36 +8,9 @@ Alma 的一条 AI 回复（Turn）并不只是一个裸的 `streamText` 调用�
 
 ### 回合阶段概览
 
-```
-generateChatResponse(threadId, model, userTurn, opts)
-  │
-  ├─ 1. 并发护栏与路由（generation-routing.ts / genreg）
-  │     • 同一线程已有回合在跑 → 普通新消息 fold 成 steering（插队指令）而非另起并发回合
-  │     • 登记 activeGenerations（AbortController），同步给 Go genreg（generation-registry.ts）
-  │
-  ├─ 2. 上下文准备（prepare）
-  │     • 组装 activePath 活跃分支消息、系统提示、工作区信息、技能列表、双链引用
-  │     • 记忆检索注入（改写查询 ≤1.5s，记忆开关 / Incognito 判断）
-  │     • 自动工具/技能挑选（Tool Model，最多等 2s；超时常用工具 + ToolSearch 兜底）
-  │     • MCP 工具、插件工具、ACP 子进程准备（MCP convertMcpServersToACPFormat）
-  │     • 上下文超限检查 → 自动压缩（auto-compact）或摘要模型总结旧历史
-  │
-  ├─ 3. 模型流式循环（streamText / Tool loop）
-  │     • Vercel AI SDK streamText（Go 侧 server-go/ai 的 stream_text.go）多步调用：
-  │       - 每个模型 step 前跑 prepareStep：动态激活新加载的工具、更新 step 预算
-  │       - 工具执行前包 wrapToolsWithHooks（触发 tool.willExecute 插件钩子 + 审批）
-  │       - 子代理调用走 agentExecutor.ts（Task 工具）
-  │
-  ├─ 4. 实时广播与持久化
-  │     • /ws/threads 广播 message_added（乐观初始化累加器）→ message_delta / message_streaming（带 seq 序号）
-  │       → 写 SQLite chat_messages（parentId 链式消息树，维护 thread.metadata.activePath）
-  │       → 广播 generation_completed（或 generation_error / stopped）
-  │
-  └─ 5. 回合后收尾（after-turn）
-        • 自动记忆提取（memoryExtracted 标记，工具模型）与自我反思、技能提取（skill-extraction）
-        • 自动起标题（首轮工具模型生成 slug/title）、用量计费记录（usage_records）
-        • chat.message.didReceive 插件钩子、Bot/外部渠道回复投递、Goal / Loop 检查是否需要自动续跑
-```
+![Alma 单轮生成处理流水线](assets/flow-turn-lifecycle.png)
+
+> 图：Alma 单轮生成（Turn）端到端流水线与三项关键保护机制（真实函数入口为 prepareTurn → prepareTurnRequestInSession → streamTurn → finalizeTurn，见下文各步）（可编辑矢量原图：[Alma 单轮生成处理流水线 SVG](assets/flow-turn-lifecycle.svg)。由 nature-figure 矢量示意图规范绘制，白底活字、组件独立分组。）
 
 ### 流式传输细节
 - **增量累加器（Accumulator）**：客户端不会每收到一个 token 就重读整条消息——`internal/api/delta.go`（Go）、`Chat/DeltaAccumulator.swift`（iOS）、`chat/DeltaAccumulator.kt`（Android）各自按 `seq`（严格递增序号）累加 delta。如果某客户端发现 `seq` 跳号（说明断线漏了 delta 帧），会触发重新拉取快照（走 `reconcileSnapshot` 合并，不覆盖 live 内容）。跨端行为由共享夹具 `shared/lib/__fixtures__/deltaAccumulator.cases.json` 对拍。

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="231.00mm" height="152.90mm" viewBox="0 0 840 556" style="max-width:100%;height:auto">
+<title>E2E 加密握手与数据帧流程</title>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3D4A5C"/></marker>
+<marker id="arrowRev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3D4A5C"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#B42318"/></marker>
+<marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#2456C4"/></marker>
+</defs>
+<rect x="0" y="0" width="840" height="556" fill="#FFFFFF"/>
+<g id="t:title"><text x="420" y="25" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#1B2430">端到端加密（E2E）握手三步与加密帧建立流程</text></g>
+<g id="n:init-hdr">
+<rect x="80" y="48" width="240" height="48" rx="5" fill="#FFFFFF" stroke="#6C7A89" stroke-width="1.3"/>
+<text x="200.0" y="76.3" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="normal" text-anchor="middle" fill="#1B2430">发起方 initiator（手机 / 客户端）</text>
+</g>
+<g id="n:resp-hdr">
+<rect x="520" y="48" width="240" height="48" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="640.0" y="76.3" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="normal" text-anchor="middle" fill="#1B2430">响应方 responder（电脑 / 桌面）</text>
+</g>
+<line x1="200" y1="98" x2="200" y2="398" stroke="#B8C2CC" stroke-width="1.5"/>
+<line x1="640" y1="98" x2="640" y2="398" stroke="#B8C2CC" stroke-width="1.5"/>
+<g id="e:hi1"><polyline points="200.0,134.0 636.0,134.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="b:1"><circle cx="224" cy="122" r="9.5" fill="#2456C4"/><text x="224" y="125.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1</text></g>
+<g id="t:hi1-t"><text x="420" y="119" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">{ t:"hi", epk, n: N_i, bin, sb, rw, gz, so }（临时 P-256 公钥 + 16B 随机数）</text></g>
+<g id="n:calc">
+<rect x="262" y="152" width="316" height="64" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="420.0" y="173.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="middle" fill="#1B2430">双方各自计算（密钥永不离本地）</text>
+<text x="420.0" y="187.9" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.6" font-weight="normal" text-anchor="middle" fill="#1B2430">transcript = SHA256(协议 || epk_i || epk_r || n_i || n_r)</text>
+<text x="420.0" y="202.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.6" font-weight="normal" text-anchor="middle" fill="#1B2430">HKDF-SHA256(dh, salt=utf8(code)) 派生 c2s / s2c / cr / ci</text>
+</g>
+<g id="e:hi2"><polyline points="640.0,254.0 204.0,254.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="b:2"><circle cx="616" cy="242" r="9.5" fill="#2456C4"/><text x="616" y="245.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2</text></g>
+<g id="t:hi2-t"><text x="420" y="239" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">{ t:"hi", epk, n: N_r, cr }（附响应方确认标签 cr，常量时间校验）</text></g>
+<g id="e:ok3"><polyline points="200.0,318.0 636.0,318.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="b:3"><circle cx="224" cy="306" r="9.5" fill="#2456C4"/><text x="224" y="309.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3</text></g>
+<g id="t:ok3-t"><text x="420" y="303" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">{ t:"ok", ci }（发起方校验 cr 通过后才回 ci）</text></g>
+<g id="e:err-into-box"><polyline points="200.0,342.0 166.0,342.0" fill="none" stroke="#B42318" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowRed)"/></g>
+<rect x="10" y="325" width="152" height="34" rx="4" fill="#FDECEB" stroke="#B42318" stroke-width="1.3"/>
+<g id="t:err-box-t"><text x="86" y="341" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">cr/ci 不符：发 err 并断开</text></g>
+<g id="e:succ"><polyline points="420.0,342.0 420.0,404.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="t:succ-lbl"><text x="436" y="377" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.4" font-weight="normal" text-anchor="start" fill="#1B2430">双向确认通过，建立 AeadStream</text></g>
+<g id="c:chan">
+<rect x="30" y="404" width="780" height="112" rx="6" fill="#FFFFFF" stroke="#2456C4" stroke-width="1.8"/>
+<text x="42" y="423" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">后续全部通信：二进制 AEAD 帧（单条加密 WebSocket 多路复用所有 HTTP 与 WebSocket）</text>
+</g>
+<g id="n:c2s-box">
+<rect x="54" y="440" width="350" height="62" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="229.0" y="460.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#1B2430">client → server 通道 (c2s 密钥)</text>
+<text x="229.0" y="475.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">nonce(12B)=4零字节+递增u64计数器 || 密文 || tag(16B)</text>
+<text x="229.0" y="489.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">重放窗口 1024：重放包静默丢弃不断连</text>
+</g>
+<g id="n:s2c-box">
+<rect x="436" y="440" width="350" height="62" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="611.0" y="460.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#1B2430">server → client 通道 (s2c 密钥)</text>
+<text x="611.0" y="475.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">双向不同 AES-256-GCM 密钥，nonce 绝不复用</text>
+<text x="611.0" y="489.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">内帧编码支持 JSON / 0x00二进制帧 + 按需 deflate 压缩</text>
+</g>
+<g id="t:foot"><text x="30" y="540" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.4" font-weight="normal" text-anchor="start" fill="#1B2430">防 MITM 原理：connectCode（256 bit 随机配对码）作为 HKDF 的 salt，中继不知道 code 也无法替换公钥而不改变 transcript 哈希。</text></g>
+</svg>

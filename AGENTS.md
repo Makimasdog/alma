@@ -81,4 +81,6 @@ regeneration (`node scripts/contributors/cli.mjs`):
 - `wiki/` 是面向开发者与学习者的中文架构 Wiki（入口 `wiki/Home.md`，另有 GitHub Wiki 风格的 `_Sidebar.md` 与 `_Footer.md`）。
 - 修改了架构、API 分组、内置技能/插件机制、安全模型或发布流程时，同步更新 `wiki/` 下对应页面，保持与源码一致。
 - Wiki 内的页面互链使用标准 Markdown 相对文件名链接（如 `[桌面原生应用](Desktop-Native-App.md)`），确保在仓库文件浏览和 GitHub Wiki 中都能打开；链接文字不要混入列表符号或表格竖线。
+- **架构图 / 流程图禁止使用 ASCII 文本图（`┌─┐` 代码框画图）**：必须调用绘图 Skill（架构/流程示意图用 `nature-figure` 的 vector schematic 路线；数据图表用 `dataviz`）绘制为矢量图。产物放在 `wiki/assets/`（同时保存可编辑的 `.svg` 与高分辨率 `.png`），正文用 `![说明](assets/xxx.png)` 嵌入并附 SVG 链接；纯文件目录结构树（`tree` 文本）不属于架构图，可用 `text` 代码块保留。
+- 绘图交付前必须运行 Skill 自带的审核脚本（如 `nature-figure/scripts/audit_svg_schematic.py`）并实际渲染查看图片，确认无文字重叠、箭头压字或越界后再写入正文。
 - 不要把学习笔记、临时调查脚本或构建产物（`bin/server.mjs`、`build/`、`vendor/`、`node_modules/`）混入 wiki 提交。

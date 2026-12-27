@@ -35,51 +35,9 @@
 
 ## 3. 系统全景架构图
 
-```
-                         ┌───────────────────────────────────────────┐
-                         │         外部编程 Agents (在 herdr 中)        │
-                         │ Claude Code · Codex · pi · omp · agy · ... │
-                         └─────────────────────┬─────────────────────┘
-                                               │ Unix socket / Pipe / JSON-RPC 2.0
-┌────────────────────────┐                     ▼              ┌─────────────────────┐
-│  iPhone / iPad / Android│  LAN 直连 (:23019)  ┌──────────────────────────────┐      │ Alma Relay (Cloudflare│
-│  SwiftUI / Compose      │◀─────────────────▶ │ Herdr / Herdr Core 守护进程   │      │ Workers + Durable Obj)│
-└───────────┬────────────┘                    └──────────────▲───────────────┘      └──────────▲──────────┘
-            │ E2E 加密 (配对码/密钥)                           │ socket RPC + 读 transcript      │ 密文转发 (无密钥)
-            │ (直连优先，Relay 兜底)                            │ + 抓屏解析提示                  │
-            ▼                                                 │                                 │
-┌─────────────────────────────────────────────────────────────┴─────────────────────────────────┴─────────┐
-│                         桌面原生应用  desktop-native/  (Go + MyGo, GPU 绘制)                                │
-│   - 聊天/线程账本 (internal/ledger)、侧栏、模型选择器、设置窗口、快捷聊天、Gallery、Prompt Apps              │
-│   - herdr 原生界面 (internal/herdr，屏幕文本黄金测试)、军团/看板/团队页面、系统托盘、原生更新 (internal/nupdate) │
-│   - internal/sidecar：探测 23001 端口，attach 已有服务或拉起后端子进程                                        │
-└───────────────────────┬───────────────────────────────────────────────────────────────────────────────────┘
-                        │ HTTP REST (/api/*) + WebSocket (/ws/threads, /ws/settings, /ws/herdr, ...)
-                        ▼  (localhost:23001+)
-┌──────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                         Go 服务端  server-go/cmd/alma-server  (对外公开端口 23001)                         │
-│   - 路由注册表 router.Registry：Go 实现的 220+ 包直接处理（threads、turns、providers、skills、memories、     │
-│     herdr、cron、board、legion、lead、bot 脑、relay、iab 等）                                              │
-│   - 未移植 / 主动 ErrDefer 的请求 → 反向代理 (internal/proxy，FlushInterval=-1，支持 WS Upgrade)             │
-│   - Lazy Node：Node 不需要时甚至不启动；Go 独立回合直接在 Go 里跑 streamText                                │
-└───────────────────────┬───────────────────────────────────────────────────────────────────────────────────┘
-                        │ 反向代理 / /__alma_go/* 内部桥 (X-Alma-Go-Secret 鉴权)
-                        ▼  (127.0.0.1:<私有端口>)
-┌──────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                         Node 后端子进程  bin/server.mjs  (源码在 electron/)                                │
-│   - 仍保留在 Node 的部分：插件宿主 (JS 插件加载/执行/hooks/provider)、ACP Agent 子进程会话管理、             │
-│     部分工具执行与桥接回调 (/__alma_go/*)、DOCX/PDF 转换、本地 transformers.js 嵌入/Whisper 相关等            │
-│   - 共享同一个 SQLite 数据库 (chat_threads.db, WAL 模式, BEGIN IMMEDIATE)                                  │
-└───────────┬──────────────────────────────────────┬──────────────────────────────────────────────────────────┘
-            │                                      │
-            ▼                                      ▼
-┌──────────────────────────┐         ┌────────────────────────────────────────────────┐
-│  SQLite 本地数据库 + 文件  │         │  外部世界                                        │
-│  ~/.local/share/alma     │         │  LLM API (OpenAI/Anthropic/Google/自定义…)       │
-│  (mac: ~/Library/...)    │         │  MCP Servers (stdio/SSE/HTTP) · 外部 OAuth       │
-└──────────────────────────┘         │  浏览器扩展 (WS 中继) · Telegram/Discord/飞书/微信 │
-                                     └────────────────────────────────────────────────┘
-```
+![Alma 系统全景架构](assets/architecture-overview.png)
+
+> 图 1：Alma 系统全景架构（自上而下：MyGo 客户端层 → Go 前端服务层 → Node 子进程与共享 SQLite → 本地运行时与外部生态；右侧为手机、中继与模型提供商）（可编辑矢量原图：[Alma 系统全景架构 SVG](assets/architecture-overview.svg)。由 nature-figure 矢量示意图规范绘制，白底活字、组件独立分组。）
 
 ## 4. 仓库目录地图
 

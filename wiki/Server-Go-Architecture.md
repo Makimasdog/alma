@@ -27,6 +27,10 @@
 
 ## 2. Strangler（绞杀者）模式如何工作
 
+![Go 前置服务器与 Node 子进程协作架构](assets/architecture-go-node-strangler.png)
+
+> 图：Strangler 模式下客户端请求的主路径（① 进入 Go router → ② Go 已移植路由组直接处理 / ③ 未命中转反向代理 → ④ 反代或 Lazy Node 拉起 Node 子进程处理；虚线表示 Node 内部桥回调与广播合并）。（可编辑矢量原图：[Go 前置服务器与 Node 子进程协作架构 SVG](assets/architecture-go-node-strangler.svg)。由 nature-figure 矢量示意图规范绘制，白底活字、组件独立分组。）
+
 `server-go/cmd/alma-server` 是入口二进制：
 
 1. **命令行分发**：它拥有与 `electron/headless/server-entry.ts` 相同的命令行接口。

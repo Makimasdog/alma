@@ -74,6 +74,10 @@ Alma 的防 MITM 手段是：**把配对码（connect code，256 bit 高熵随�
 ### 3.3 握手三步流程（`session.ts`，`E2ESession`）
 角色：`initiator`（发起方，通常是手机）与 `responder`（响应方，通常是桌面）。握手帧为明文 JSON 文本帧，协商能力标志位：
 
+![E2E 握手三步与加密帧流程](assets/flow-e2e-handshake.png)
+
+> 图：E2E 三步握手（hi → hi+cr → ok+ci）与确认失败分支、双向 AEAD 通道帧结构（可编辑矢量原图：[E2E 握手三步与加密帧流程 SVG](assets/flow-e2e-handshake.svg)）。
+
 1. **发起方 → 响应方**：
    ```json
    { "t": "hi", "epk": "<base64url 65字节未压缩 P-256 公钥>", "n": "<16字节 nonce base64>", "bin": 1, "sb": 1, "rw": 1, "gz": 1, "so": 1 }

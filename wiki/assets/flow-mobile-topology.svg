@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="225.50mm" height="135.30mm" viewBox="0 0 820 492" style="max-width:100%;height:auto">
+<title>手机与电脑之间的连接拓扑与路由优先级</title>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3D4A5C"/></marker>
+<marker id="arrowRev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3D4A5C"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#B42318"/></marker>
+<marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#2456C4"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="492" fill="#FFFFFF"/>
+<g id="t:title"><text x="410" y="25" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#1B2430">手机与电脑之间的四路连接拓扑（全程 E2E 加密）</text></g>
+<g id="t:prio"><text x="410" y="52" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1B2430">选择优先级：① 局域网直连永远优先 → ② Tailnet 需 RTT 不快于中继 → ③ WebRTC 打洞 → ④ Relay 兜底</text></g>
+<g id="c:phone">
+<rect x="20" y="66" width="200" height="340" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+<text x="32" y="85" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">iPhone / Android</text>
+</g>
+<g id="n:p-app">
+<rect x="34" y="90" width="172" height="130" rx="5" fill="#FFFFFF" stroke="#6C7A89" stroke-width="1.3"/>
+<text x="120.0" y="137.3" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">AppModel 路由选择</text>
+<text x="120.0" y="151.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">RouteChoice / RoutePreference</text>
+<text x="120.0" y="166.3" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">HedgedDial 错峰双拨</text>
+<text x="120.0" y="180.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">Tailnet 测速与退避</text>
+</g>
+<g id="n:p-crypto">
+<rect x="34" y="232" width="172" height="128" rx="5" fill="#FFFFFF" stroke="#6C7A89" stroke-width="1.3"/>
+<text x="120.0" y="271.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">E2ESession 加密</text>
+<text x="120.0" y="285.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">P-256 ECDH + HKDF</text>
+<text x="120.0" y="300.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">AES-256-GCM 双向密钥</text>
+<text x="120.0" y="314.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">设备头 x-alma-device</text>
+<text x="120.0" y="329.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">单 socket 复用 HTTP/WS</text>
+</g>
+<g id="n:path1">
+<rect x="298" y="91" width="220" height="54" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="408.0" y="114.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">① 局域网直连 (LAN Direct)</text>
+<text x="408.0" y="129.3" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">ws://&lt;内网IP&gt;:23019/__alma_e2e__</text>
+</g>
+<g id="e:pa1"><polyline points="206.0,118.0 298.0,118.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="n:path2">
+<rect x="298" y="165" width="220" height="54" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="408.0" y="188.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">② Tailnet / 虚拟网直连</text>
+<text x="408.0" y="203.3" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">100.64.0.0/10 · EasyTier / WireGuard</text>
+</g>
+<g id="e:pa2"><polyline points="206.0,192.0 298.0,192.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="n:path3">
+<rect x="298" y="239" width="220" height="54" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="408.0" y="262.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">③ WebRTC DataChannel 打洞</text>
+<text x="408.0" y="277.3" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">经隧道 POST /__alma_rtc__ 换 SDP</text>
+</g>
+<g id="e:pa3"><polyline points="206.0,266.0 298.0,266.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="n:path4">
+<rect x="298" y="313" width="220" height="54" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="408.0" y="336.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">④ Alma Relay 云中继（兜底）</text>
+<text x="408.0" y="351.3" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">wss://relay.alma.now · Durable Objects</text>
+</g>
+<g id="e:pa4"><polyline points="206.0,340.0 294.0,340.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="c:desk">
+<rect x="590" y="66" width="210" height="340" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+<text x="602" y="85" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">电脑端 Alma Server</text>
+</g>
+<g id="n:d-lan">
+<rect x="604" y="90" width="182" height="130" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="695.0" y="130.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#1B2430">LAN Direct 与 responder</text>
+<text x="695.0" y="144.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">优先监听端口 23019</text>
+<text x="695.0" y="159.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">/__alma_lan__ 返回候选</text>
+<text x="695.0" y="173.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">E2E responder 解密后</text>
+<text x="695.0" y="188.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">转到 127.0.0.1 本地 API</text>
+</g>
+<g id="n:d-api">
+<rect x="604" y="236" width="182" height="62" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="695.0" y="256.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#1B2430">MobileRelay 出站客户端</text>
+<text x="695.0" y="271.0" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.6" font-weight="normal" text-anchor="middle" fill="#1B2430">电脑主动外连 /agent 注册隧道</text>
+<text x="695.0" y="285.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.6" font-weight="normal" text-anchor="middle" fill="#1B2430">双端在线即可穿透公网</text>
+</g>
+<g id="t:d-note"><text x="604" y="364" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#1B2430">吊销设备：403 / WS 4403</text></g>
+<g id="t:d-note2"><text x="604" y="382" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.6" font-weight="normal" text-anchor="start" fill="#1B2430">切换：先连新再断旧</text></g>
+<g id="e:pb1"><polyline points="518.0,118.0 604.0,118.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="e:pb2"><polyline points="518.0,192.0 604.0,192.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="e:pb3"><polyline points="518.0,266.0 604.0,266.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="e:pb4"><polyline points="604.0,340.0 522.0,340.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="t:rel-cap"><text x="410" y="392" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">双端各自主动向 Relay 建立出站隧道，配对后流量经中继密文转发</text></g>
+<g id="t:legend-title"><text x="20" y="448" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#1B2430">图例：</text></g>
+<line x1="68" y1="444" x2="96" y2="444" stroke="#2456C4" stroke-width="2.4" marker-end="url(#arrow)"/>
+<g id="t:leg-102"><text x="102" y="447.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">主直连与兜底链路</text></g>
+<line x1="202.39999999999998" y1="444" x2="230.39999999999998" y2="444" stroke="#3D4A5C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g id="t:leg-236.39999999999998"><text x="236.39999999999998" y="447.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">条件直连链路</text></g>
+<rect x="317.2" y="436" width="22" height="13" rx="2" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.3"/>
+<g id="t:leg-345.2"><text x="345.2" y="447.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">首选链路 / 出站隧道</text></g>
+<g id="t:foot"><text x="20" y="474" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" text-anchor="start" fill="#1B2430">注意：没有 mDNS/Bonjour 浏览——LAN 候选地址由手机连上后通过 GET /__alma_lan__ 获取（含私有 IPv4、.local、Tailnet，过滤虚拟网卡）。</text></g>
+</svg>

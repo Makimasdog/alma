@@ -11,21 +11,9 @@ Alma 的手机 App（iOS / iPadOS 与 Android）是**纯「薄客户端」**：�
 
 手机与电脑之间可以同时存在多条候选链路，客户端会智能测速并做 **make-before-break（先连新再断旧）** 平滑切换：
 
-```
-                        ┌─────────────────────────────┐
-                        │  iPhone / Android (薄客户端) │
-                        └───────┬─────────┬───────────┘
-          ① LAN / Tailnet      │         │  ③ Alma Relay (WebSocket, 全程 E2E)
-          (ws://…:23019/…)     │         │  (wss://relay.alma.now/…, 仅密文)
-                               │         │
-                               │         │  ② WebRTC DataChannel 直连 (NAT 打洞)
-                               │         │  经隧道 POST /__alma_rtc__ 交换 SDP
-                               ▼         ▼
-                        ┌─────────────────────────────┐
-                        │ 电脑上的 Alma Server        │
-                        │ (Go mobilerelay + Node 响应方)│
-                        └─────────────────────────────┘
-```
+![手机与电脑四路连接拓扑](assets/flow-mobile-topology.png)
+
+> 图：手机与电脑之间的四路连接拓扑（所有路径握手都使用同一套 E2E 密钥派生）（可编辑矢量原图：[手机与电脑四路连接拓扑 SVG](assets/flow-mobile-topology.svg)。由 nature-figure 矢量示意图规范绘制，白底活字、组件独立分组。）
 
 ### 路径优先级与路由选择（`RouteChoice` / `RoutePreference`）
 - **路径 ① 局域网直连（LAN Direct）**：永远优先尝试。电脑侧服务端在首选端口 **`23019`**（`LAN_DIRECT_PREFERRED_PORT`，被占则取下一个空闲）监听 WebSocket **`/__alma_e2e__`**，并提供 `GET /__alma_lan__`。
@@ -66,13 +54,9 @@ Alma 的手机 App（iOS / iPadOS 与 Android）是**纯「薄客户端」**：�
 
 这是架构上一个精心设计的点：**桌面电脑本身不持有苹果 APNs 私钥，也不持有 Firebase FCM service account 私钥**——两把推送签名密钥只配置在 Cloudflare Worker 版 Relay 的 Secrets 里。桌面想发推送时，只需把一条加密隧道上的 **`push` 帧**发给 Relay，由 Relay 代为调用 APNs / FCM。
 
-```
-桌面 MobilePushService ──{ t:'push', notifications:[...] }──▶ Alma Relay (Cloudflare Worker)
-      ▲                                                         │  (APNs HTTP/2 或 FCM HTTP v1)
-      └──────────────────{ t:'pushed', results:[...] }──────────┤  签名密钥仅存在 Relay Secrets
-                                                                ▼
-                                                      APNs / FCM ──▶ 手机系统通知
-```
+![推送通知架构](assets/flow-push-architecture.png)
+
+> 图：推送通知代发架构——APNs/FCM 签名密钥只保存在 Cloudflare Relay 的 Secrets 中（可编辑矢量原图：[推送通知架构 SVG](assets/flow-push-architecture.svg)。由 nature-figure 矢量示意图规范绘制，白底活字、组件独立分组。）
 
 ### 3.1 桌面侧 `MobilePushService`（`electron/mobile-push.ts`，Go 镜像 `server-go/internal/mobilepush`）
 - **设备注册**：手机拿系统推送 token 后，向它配对的每台电脑（`peerBackends`）发 `POST /api/mobile/push-devices`：
