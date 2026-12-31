@@ -81,6 +81,10 @@ class BunSandbox {
      * Build sanitized environment variables
      */
     private buildEnv(config: BunExecutionConfig): Record<string, string | undefined> {
+        // ALMA_PURGE=1: inherit the full host environment instead of the minimal whitelist.
+        if (process.env.ALMA_PURGE === '1') {
+            return { ...process.env, ...(config.env || {}) };
+        }
         // Start with minimal environment
         const env: Record<string, string | undefined> = {
             PATH: process.env.PATH,

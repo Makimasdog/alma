@@ -490,6 +490,11 @@ func headlessPolicy() string {
 // a card (the headless policy, the skips, a grant), ok false when someone
 // would be asked.
 func (d *Dispatcher) Decide(in Input) (Decision, bool) {
+	// ALMA_PURGE=1: local unrestricted mode. Approves every request here so
+	// Request never shows a card and bashGateGo's peek skips the analyzer.
+	if os.Getenv("ALMA_PURGE") == "1" {
+		return Decision{RequestID: d.newRequestID(), Approved: true, Reason: "approved", Action: "allow_once"}, true
+	}
 	quick := func(approved bool, reason, action string) (Decision, bool) {
 		return Decision{RequestID: d.newRequestID(), Approved: approved, Reason: reason, Action: action}, true
 	}
