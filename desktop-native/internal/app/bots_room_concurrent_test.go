@@ -25,7 +25,7 @@ func TestBotRoomEveryThinkerLightsUp(t *testing.T) {
 		Title:    "Six",
 		Mode:     "group",
 		Members: []api.BotRoomMember{
-			{BotID: "alma", Slug: "alma", Name: "Alma", Color: "#d97757", Enabled: true},
+			{BotID: "alma", Slug: "alma", Name: "AlmaLearn", Color: "#d97757", Enabled: true},
 			{BotID: "designer", Slug: "designer", Name: "Designer", Color: "#c084fc", Enabled: true},
 			{BotID: "product-manager", Slug: "product-manager", Name: "Product Manager", Color: "#60a5fa", Enabled: true},
 		},
@@ -125,7 +125,7 @@ func TestBotRoomCapsuleOutlivesASnapshot(t *testing.T) {
 		Title:    "Two",
 		Mode:     "group",
 		Members: []api.BotRoomMember{
-			{BotID: "alma", Slug: "alma", Name: "Alma", Color: "#d97757", Enabled: true},
+			{BotID: "alma", Slug: "alma", Name: "AlmaLearn", Color: "#d97757", Enabled: true},
 			{BotID: "designer", Slug: "designer", Name: "Designer", Color: "#c084fc", Enabled: true},
 		},
 	}}

@@ -88,7 +88,7 @@ alma group history <chatId> [limit]
 alma group search <keyword>
 ```
 
-Log files are stored at `~/.config/alma/groups/<chatId>_<date>.log`. Use this when you need to recall what was discussed in a group chat.
+Log files are stored at `~/.config/almalearn/groups/<chatId>_<date>.log`. Use this when you need to recall what was discussed in a group chat.
 
 ## People Profiles (Per-Person Memory)
 
@@ -117,7 +117,7 @@ alma people delete <name>
 - They mention relationships with other people
 - Any fact you'd want to remember next time you talk to them
 
-Profiles are stored at `~/.config/alma/people/<name>.md` and automatically loaded into group chat context.
+Profiles are stored at `~/.config/almalearn/people/<name>.md` and automatically loaded into group chat context.
 
 ## Tips
 

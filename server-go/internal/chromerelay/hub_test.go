@@ -532,7 +532,7 @@ func TestCopyExtension(t *testing.T) {
 	}
 	cfg, _ := os.ReadFile(filepath.Join(p, "config.json"))
 	tok, _ := f.hub.Token(context.Background()).(string)
-	if string(cfg) != "{\n  \"port\": 23001,\n  \"token\": \""+tok+"\"\n}" {
+	if string(cfg) != "{\n  \"port\": 23101,\n  \"token\": \""+tok+"\"\n}" {
 		t.Fatalf("config %s", cfg)
 	}
 	// A missing bundle is the install error.

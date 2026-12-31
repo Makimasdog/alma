@@ -10,7 +10,7 @@ import (
 
 // Electron Alma registered helpers that run its own executable as Node:
 // ELECTRON_RUN_AS_NODE=1 Alma <Resources>/cli/alma-computer-use-mcp.mjs is
-// the computer-use MCP server's entry in ~/.config/alma/mcp.json. After the
+// the computer-use MCP server's entry in ~/.config/almalearn/mcp.json. After the
 // update the native executable sits at that path: without this, it started
 // a second app (and a second server on the same data) for every such
 // command. Z1RunAsNode runs the command with the bundled Node instead, the
@@ -33,7 +33,7 @@ func Z1RunAsNode(exe string, args []string) (code int, handled bool) {
 	}
 	node = Z1BundleNode(bundle, node)
 	if !isFile(node) {
-		fmt.Fprintf(os.Stderr, "Alma: ELECTRON_RUN_AS_NODE: no bundled Node at %s\n", node)
+		fmt.Fprintf(os.Stderr, "AlmaLearn: ELECTRON_RUN_AS_NODE: no bundled Node at %s\n", node)
 		return 1, true
 	}
 	return z1ExecNode(node, z1NodeArgs(exe, bundle, args)), true

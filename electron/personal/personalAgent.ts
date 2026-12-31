@@ -370,7 +370,7 @@ export const CHECK_IN_PROMPT_BEFORE = CHECK_IN_PROMPT.replace(
 
 /** Next to the cron store; `devDataDir` is the dev-only ALMA_USER_DATA_DIR override. */
 export function personalStateDir(devDataDir?: string | null): string {
-    return devDataDir ? path.join(devDataDir, 'personal') : path.join(os.homedir(), '.config', 'alma', 'personal');
+    return devDataDir ? path.join(devDataDir, 'personal') : path.join(os.homedir(), '.config', 'almalearn', 'personal');
 }
 
 const MAX_RUNS = 500;
@@ -381,10 +381,10 @@ const GRANT_TTL_MS = 30 * 60_000;
 const APPROVAL_TTL_MS = 24 * 3600_000;
 const INBOUND_PER_HOUR = 30;
 
-/** ~/.config/alma/USER.md, which triage reads to know what matters to the user. */
+/** ~/.config/almalearn/USER.md, which triage reads to know what matters to the user. */
 function readUserProfile(): string {
     try {
-        return fs.readFileSync(path.join(os.homedir(), '.config', 'alma', 'USER.md'), 'utf8');
+        return fs.readFileSync(path.join(os.homedir(), '.config', 'almalearn', 'USER.md'), 'utf8');
     } catch {
         return '';
     }

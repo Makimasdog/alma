@@ -301,7 +301,7 @@ func (p *packer) build() (string, error) {
 	}
 	dir := filepath.Join(appOut, p.goos+"-"+p.goarch)
 	if p.goos == "darwin" {
-		app := filepath.Join(dir, "Alma.app")
+		app := filepath.Join(dir, "AlmaLearn.app")
 		if !exists(app) {
 			return "", fmt.Errorf("mygo made no %s", app)
 		}
@@ -314,11 +314,11 @@ func (p *packer) build() (string, error) {
 func (p *packer) exeIn(app string) string {
 	switch p.goos {
 	case "darwin":
-		return filepath.Join(app, "Contents", "MacOS", "Alma")
+		return filepath.Join(app, "Contents", "MacOS", "AlmaLearn")
 	case "windows":
-		return filepath.Join(app, "Alma.exe")
+		return filepath.Join(app, "AlmaLearn.exe")
 	}
-	return filepath.Join(app, "alma")
+	return filepath.Join(app, "AlmaLearn")
 }
 
 func (p *packer) runSelfTest(app string) error {

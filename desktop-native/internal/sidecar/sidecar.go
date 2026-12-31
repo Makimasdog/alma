@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-const DefaultPort = 23001
+const DefaultPort = 23101
 
 // Server is a running backend.
 type Server struct {
@@ -82,13 +82,13 @@ func DataDir() string {
 		return ""
 	}
 	if x := os.Getenv("XDG_CONFIG_HOME"); x != "" {
-		return filepath.Join(x, "alma")
+		return filepath.Join(x, "almalearn")
 	}
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(home, ".config", "alma")
+	return filepath.Join(home, ".config", "almalearn")
 }
 
 // Start attaches to a healthy backend or starts one, waiting until it

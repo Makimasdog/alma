@@ -2,7 +2,7 @@ package app
 
 import "github.com/egoist/mygo"
 
-// main.ts tray "Show Alma" / double-click / activate: a destroyed main
+// main.ts tray "Show AlmaLearn" / double-click / activate: a destroyed main
 // window is created again (createWindow()) instead of nothing happening.
 // The main window can go while the app stays up when another window keeps
 // it alive (Windows' Alt+F4, a window manager's close with Quick Chat or

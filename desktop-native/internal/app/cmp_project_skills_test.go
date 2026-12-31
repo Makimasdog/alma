@@ -15,7 +15,7 @@ import (
 // The composer's skill pickers list the thread's project skills
 // (<ws>/.claude/skills, .agents/skills, .alma/skills): the skills are read
 // with the project's path, and read again when the composer moves to a
-// thread in another project (X: "Alma 只扫描全局的 skill").
+// thread in another project (X: "AlmaLearn 只扫描全局的 skill").
 func TestCmpSkillsReadWithProjectPath(t *testing.T) {
 	var mu sync.Mutex
 	var asked []string

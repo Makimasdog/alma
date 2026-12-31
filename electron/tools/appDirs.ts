@@ -11,13 +11,13 @@ import path from 'node:path';
  * Alma's config folder when no Electron/headless `app` is at hand (the
  * standalone computer-use MCP bridge): ALMA_DATA_DIR, the macOS
  * Application Support folder, %APPDATA%\alma, or $XDG_CONFIG_HOME/alma
- * (~/.config/alma) — the folder the native app and Electron use on Linux.
+ * (~/.config/almalearn) — the folder the native app and Electron use on Linux.
  */
 export function almaConfigDir(platform: NodeJS.Platform, home: string, env: Record<string, string | undefined>): string {
     if (env.ALMA_DATA_DIR) return env.ALMA_DATA_DIR;
-    if (platform === 'darwin') return path.join(home, 'Library', 'Application Support', 'alma');
-    if (platform === 'win32') return path.join(env.APPDATA || path.join(home, 'AppData', 'Roaming'), 'alma');
-    return path.join(env.XDG_CONFIG_HOME || path.join(home, '.config'), 'alma');
+    if (platform === 'darwin') return path.join(home, 'Library', 'Application Support', 'almalearn');
+    if (platform === 'win32') return path.join(env.APPDATA || path.join(home, 'AppData', 'Roaming'), 'almalearn');
+    return path.join(env.XDG_CONFIG_HOME || path.join(home, '.config'), 'almalearn');
 }
 
 /**
@@ -36,7 +36,7 @@ export function computerUseSocketDir(platform: NodeJS.Platform, home: string, da
  *
  * macOS and Windows keep the visible ~/alma/chrome-extension — easy to find
  * in the folder picker, and the folder existing installs point Chrome at.
- * On Linux (and other XDG systems) it lives in Alma's data dir (~/.config/alma/chrome-extension),
+ * On Linux (and other XDG systems) it lives in Alma's data dir (~/.config/almalearn/chrome-extension),
  * except that a copy already in ~/alma/chrome-extension keeps being used:
  * Chrome remembers an unpacked extension by its folder, so moving it would
  * silently unload the user's extension.

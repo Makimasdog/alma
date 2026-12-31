@@ -151,7 +151,7 @@ func TestForkNestGtdAndProjects(t *testing.T) {
 
 // In GTD, the layout the request came from: a fork's title lines up with
 // its source's past the chevron, the chevron folds it, and the menu's
-// Copy Link beside "Have Alma read this conversation" copies the link.
+// Copy Link beside "Have AlmaLearn read this conversation" copies the link.
 func TestForkNestGtdSidebar(t *testing.T) {
 	i18n.SetLanguage("en")
 	a := New()
@@ -220,13 +220,13 @@ func TestForkNestGtdSidebar(t *testing.T) {
 	defer func() { ux37Clip = old }()
 	a.sbOpenMenu("p1", 80, 120)
 	frames(20)
-	read, ok1 := tt.Find("Have Alma read this conversation")
+	read, ok1 := tt.Find("Have AlmaLearn read this conversation")
 	link, ok2 := tt.Find("Copy Link")
 	if !ok1 || !ok2 {
 		t.Fatalf("menu items missing: %q", tt.Texts())
 	}
 	if link.Y <= read.Y || link.Y-read.Y > 60 {
-		t.Errorf("Copy Link (y %.1f) is not right under Have Alma read (y %.1f)", link.Y, read.Y)
+		t.Errorf("Copy Link (y %.1f) is not right under Have AlmaLearn read (y %.1f)", link.Y, read.Y)
 	}
 	if dir != "" {
 		leadNestShot(tt, filepath.Join(dir, "session-link-gtd-menu.png"))

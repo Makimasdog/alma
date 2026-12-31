@@ -19,17 +19,17 @@ func Gd1DataDir() string {
 	home, _ := os.UserHomeDir()
 	switch runtime.GOOS {
 	case "darwin":
-		return filepath.Join(home, "Library", "Application Support", "alma")
+		return filepath.Join(home, "Library", "Application Support", "almalearn")
 	case "windows":
 		if v := os.Getenv("APPDATA"); v != "" {
-			return filepath.Join(v, "alma")
+			return filepath.Join(v, "almalearn")
 		}
-		return filepath.Join(home, "AppData", "Roaming", "alma")
+		return filepath.Join(home, "AppData", "Roaming", "almalearn")
 	}
 	if x := os.Getenv("XDG_DATA_HOME"); x != "" {
-		return filepath.Join(x, "alma")
+		return filepath.Join(x, "almalearn")
 	}
-	return filepath.Join(home, ".local", "share", "alma")
+	return filepath.Join(home, ".local", "share", "almalearn")
 }
 
 // Gd1Node is a Node runtime that can load the backend's better-sqlite3,
@@ -63,11 +63,11 @@ func gd1NodeOf(l *Launch) (*Gd1Node, error) {
 		name, script = launchEnv(l.Env, "ALMA_NODE_BIN"), launchEnv(l.Env, "ALMA_NODE_SERVER")
 	}
 	if name == "" || script == "" {
-		return nil, errors.New("the Alma backend launcher has no Node runtime")
+		return nil, errors.New("the AlmaLearn backend launcher has no Node runtime")
 	}
 	ext := strings.ToLower(filepath.Ext(script))
 	if ext != ".mjs" && ext != ".js" && ext != ".cjs" {
-		return nil, errors.New("the Alma backend launcher has no Node runtime")
+		return nil, errors.New("the AlmaLearn backend launcher has no Node runtime")
 	}
 	if abs, err := filepath.Abs(script); err == nil {
 		script = abs

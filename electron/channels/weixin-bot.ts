@@ -169,7 +169,7 @@ function stateDir(): string {
     try {
         return path.join(app.getPath('userData'), 'weixin-state');
     } catch {
-        return path.join(os.homedir(), '.config', 'alma', 'weixin-state');
+        return path.join(os.homedir(), '.config', 'almalearn', 'weixin-state');
     }
 }
 

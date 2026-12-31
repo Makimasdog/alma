@@ -12,6 +12,6 @@ import (
 // client) keeps a direct line to it, its pipes and its signals.
 func z1ExecNode(node string, args []string) int {
 	err := syscall.Exec(node, append([]string{node}, args...), os.Environ())
-	fmt.Fprintf(os.Stderr, "Alma: ELECTRON_RUN_AS_NODE: %v\n", err)
+	fmt.Fprintf(os.Stderr, "AlmaLearn: ELECTRON_RUN_AS_NODE: %v\n", err)
 	return 1
 }

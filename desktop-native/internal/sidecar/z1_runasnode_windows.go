@@ -20,7 +20,7 @@ func z1ExecNode(node string, args []string) int {
 	case errors.As(err, &exit):
 		return exit.ExitCode()
 	default:
-		fmt.Fprintf(os.Stderr, "Alma: ELECTRON_RUN_AS_NODE: %v\n", err)
+		fmt.Fprintf(os.Stderr, "AlmaLearn: ELECTRON_RUN_AS_NODE: %v\n", err)
 		return 1
 	}
 }

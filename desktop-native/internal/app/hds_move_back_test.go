@@ -169,7 +169,7 @@ func TestHdsMoveAllMenuItems(t *testing.T) {
 		"kept in the TUI":     {herdr.Migration{Known: true, Core: "running", Legacy: 3, Stay: true}, false, true, false},
 		"some on each":        {herdr.Migration{Known: true, Core: "running", Legacy: 3, OnCore: 2, Stay: true}, false, true, true},
 		"on their way":        {herdr.Migration{Known: true, Core: "running", Legacy: 3, OnCore: 2, Back: herdr.MoveBack{Started: true, Running: true}}, true, false, false},
-		"an older Alma":       {herdr.Migration{}, false, false, false},
+		"an older AlmaLearn":       {herdr.Migration{}, false, false, false},
 	} {
 		r := newHdsMoveRig(t, false, c.m)
 		r.a.hds.migrateClosed = map[string]bool{herdr.LocalHostID: c.closed}

@@ -59,7 +59,7 @@ func (p *packer) notarize(app string) error {
 		return err
 	}
 	defer os.RemoveAll(work)
-	zipPath := filepath.Join(work, "Alma.zip")
+	zipPath := filepath.Join(work, "AlmaLearn.zip")
 	if err := command("", nil, "/usr/bin/ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", app, zipPath); err != nil {
 		return err
 	}
@@ -91,7 +91,7 @@ func (p *packer) release(app string) error {
 	zipPath := filepath.Join(rel, name)
 	os.Remove(zipPath)
 	if p.goos == "darwin" {
-		// One top-level Alma.app, as the updater requires; ditto keeps
+		// One top-level AlmaLearn.app, as the updater requires; ditto keeps
 		// the symlinks and attributes a signature covers.
 		if err := command("", nil, "/usr/bin/ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", app, zipPath); err != nil {
 			return err

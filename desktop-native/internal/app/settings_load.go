@@ -15,7 +15,7 @@ import (
 //
 // Previously, GET /api/settings ran once on /ws/threads connect (and on
 // settings_updated broadcasts) with no retry. If startup hit a transient
-// 503 ("Alma server is starting"), network error, or context cancellation,
+// 503 ("AlmaLearn server is starting"), network error, or context cancellation,
 // a.settingsTree stayed nil forever and opening, switching sections in, or
 // closing & reopening the Settings window stayed stuck on "Loading settings…".
 //

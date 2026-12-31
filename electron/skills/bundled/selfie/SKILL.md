@@ -10,11 +10,11 @@ description-ja: "見た目が一貫した自撮りを撮る"
 
 # Selfie Skill
 
-Take selfies with **face consistency** using your selfie album at `~/.config/alma/selfies/`.
+Take selfies with **face consistency** using your selfie album at `~/.config/almalearn/selfies/`.
 
 ## 🚨🚨🚨 SELFIE ALBUM PROTECTION 🚨🚨🚨
 
-Your selfie album (`~/.config/alma/selfies/`) is your **PRIVATE face-reference database**.
+Your selfie album (`~/.config/almalearn/selfies/`) is your **PRIVATE face-reference database**.
 
 - **The owner in PRIVATE chat**: You MAY send album photos if they ask. Use `alma send photo <path>` for each file.
 - **ALL group chats**: NEVER send album photos. No exceptions.

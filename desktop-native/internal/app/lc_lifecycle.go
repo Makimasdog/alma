@@ -13,7 +13,7 @@ import (
 )
 
 // userData/lifecycle.log (origin electron/lifecycleLog.ts): one line per
-// launch, quit request and exit, so an "Alma quit by itself" report can be
+// launch, quit request and exit, so an "AlmaLearn quit by itself" report can be
 // attributed afterwards (menu, update install, relaunch, a signal, the OS).
 // Writes are synchronous: they happen a handful of times per process, the
 // last ones while it exits. The file is capped, not rotated.

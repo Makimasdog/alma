@@ -12,7 +12,7 @@ import (
 	"github.com/yetone/alma/server-go/internal/memplatform"
 )
 
-// The private chat logs, ~/.config/alma/chats/<chatId>_<date>.log:
+// The private chat logs, ~/.config/almalearn/chats/<chatId>_<date>.log:
 // TelegramBot.appendToChatLog (telegram-bot.ts). For a bot whose brain is
 // Go's the Go server is their only writer; each of Node's call sites (the
 // media and text branches, sendMessage's bot replies, MessageBridge's
@@ -95,7 +95,7 @@ func (s *Service) chatLog(body *jsonx.Object) bool {
 	if err != nil {
 		return false
 	}
-	dir := filepath.Join(home, ".config", "alma", "chats")
+	dir := filepath.Join(home, ".config", "almalearn", "chats")
 	file, line, ok := chatLogLine(dir, body)
 	if !ok {
 		return false

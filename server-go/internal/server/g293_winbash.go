@@ -165,7 +165,7 @@ func winTmpdir(e *orderedEnv) string {
 func bashScratchDirWin(e *orderedEnv, home string) string {
 	base := getFold(e, "ALMA_USER_DATA_DIR")
 	if base == "" {
-		base = filepath.Join(home, ".config", "alma")
+		base = filepath.Join(home, ".config", "almalearn")
 	}
 	dir := filepath.Join(base, "scratch")
 	if os.MkdirAll(dir, 0o777) == nil {

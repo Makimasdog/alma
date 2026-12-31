@@ -38,7 +38,7 @@ func c3UpdCacheDir() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(d, "alma-native-updater")
+	return filepath.Join(d, "almalearn-native-updater")
 }
 
 // c3UpdProxy is the updater's proxy for a request.

@@ -65,7 +65,7 @@ func (b *Bot) groupMessage(ctx context.Context, u, msg any) {
 		title = "Group " + strconv.FormatInt(chatID, 10)
 	}
 	if home, err := os.UserHomeDir(); err == nil {
-		_ = os.MkdirAll(filepath.Join(home, ".config", "alma", "groups", "media"), 0o755)
+		_ = os.MkdirAll(filepath.Join(home, ".config", "almalearn", "groups", "media"), 0o755)
 	}
 
 	b.mu.Lock()
@@ -318,13 +318,13 @@ func (b *Bot) autoProfileGroupMembers(chatID int64) {
 	}
 }
 
-// isUserIgnored is TelegramBot.isUserIgnored: ~/.config/alma/ignore.json.
+// isUserIgnored is TelegramBot.isUserIgnored: ~/.config/almalearn/ignore.json.
 func isUserIgnored(userID string) bool {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return false
 	}
-	data, err := os.ReadFile(filepath.Join(home, ".config", "alma", "ignore.json"))
+	data, err := os.ReadFile(filepath.Join(home, ".config", "almalearn", "ignore.json"))
 	if err != nil {
 		return false
 	}
@@ -365,7 +365,7 @@ func jsDate(v any) (time.Time, bool) {
 	return time.Time{}, false
 }
 
-// --- profiles (~/.config/alma/people) ---
+// --- profiles (~/.config/almalearn/people) ---
 
 // profileSlug is TelegramBot's safeName: the first @ dropped, lowercased,
 // and each UTF-16 unit outside [a-z0-9_-] an underscore.
@@ -384,7 +384,7 @@ func profileSlug(name string) string {
 
 func peopleDir() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".config", "alma", "people")
+	return filepath.Join(home, ".config", "almalearn", "people")
 }
 
 // findProfile is the case-insensitive lookup: dir/slug.md, else a file

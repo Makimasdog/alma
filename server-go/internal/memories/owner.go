@@ -12,14 +12,14 @@ import (
 	"github.com/yetone/alma/server-go/internal/toolmodel"
 )
 
-// userProfile is ~/.config/alma/USER.md, whose front matter holds the
+// userProfile is ~/.config/almalearn/USER.md, whose front matter holds the
 // owner's ids on each platform; tests swap it.
 var userProfile = func() string {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(home, ".config", "alma", "USER.md")
+	return filepath.Join(home, ".config", "almalearn", "USER.md")
 }
 
 var feishuIDRe = lazyre.New(`feishu_id:\s*"?([^"\s]+)"?`)

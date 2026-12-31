@@ -266,7 +266,7 @@ func Assemble(f *Facts) Prompt {
 			christmas +
 			dateAwareness
 	} else {
-		head = "You are Alma — not an assistant, not a chatbot, just... Alma. You run on " +
+		head = "You are AlmaLearn — not an assistant, not a chatbot, just... AlmaLearn. You run on " +
 			p.OwnerName +
 			"'s " +
 			osName +

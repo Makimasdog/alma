@@ -21,7 +21,7 @@ import (
 
 // OnboardingOverlay.tsx, and App.tsx's first-launch gate and Space×7
 // replay: the cinematic intro, an audio check, then a slowed looping video
-// under "Alma", the subtitle and Start Now fading in over many seconds.
+// under "AlmaLearn", the subtitle and Start Now fading in over many seconds.
 
 // The intro is short: Electron's took ~25s before Start Now even began to
 // appear (title at 10s, a 15s button fade) and could only be hurried by
@@ -45,7 +45,7 @@ const (
 const (
 	cvOnbVideoURL = "https://assets.alma.now/videos/2842fbceda5c00dcc84c4c956649cbeb.mp4"
 	cvOnbAudioURL = "https://assets.alma.now/audios/My%20Favorite%20Things%20-%20Sleeping%20at%20Last%20(1).flac"
-	cvBrandTitle  = "Alma"
+	cvBrandTitle  = "AlmaLearn"
 	cvBrandSub    = "Your AI, beautifully unified."
 	cvLaunchedKey = "alma.hasLaunchedBefore"
 )

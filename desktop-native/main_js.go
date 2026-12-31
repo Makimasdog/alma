@@ -24,7 +24,7 @@ func main() {
 	a := app.New()
 	mygo.App.WhenReady(func() {
 		win := mygo.NewWindow(mygo.WindowOptions{
-			Title:           "Alma",
+			Title:           "AlmaLearn",
 			BackgroundColor: "light-dark(#ffffff, #282c34)",
 			Content:         ui.View(a.View),
 		})

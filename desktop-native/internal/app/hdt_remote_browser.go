@@ -83,7 +83,7 @@ func (a *App) hdtStartRemoteOpen(hostID, hostName string, b *herdr.Backend, link
 				// and its next links too, until it's updated (a restart).
 				s.linksHere[hostID] = true
 				openExternal(link)
-				a.showToast(i18n.T("herdr.remoteBrowser.unsupported", "{{name}}'s Alma can't open links yet, so it opened here. Update Alma there.", "name", hostName))
+				a.showToast(i18n.T("herdr.remoteBrowser.unsupported", "{{name}}'s AlmaLearn can't open links yet, so it opened here. Update AlmaLearn there.", "name", hostName))
 				return
 			}
 			if err != nil {

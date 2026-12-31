@@ -13,9 +13,9 @@ import (
 )
 
 // c2PaRunnerTitle is PromptAppRunnerWindow's document.title:
-// "<emoji> <name> - Alma", 📝 when the app has no icon.
+// "<emoji> <name> - AlmaLearn", 📝 when the app has no icon.
 func c2PaRunnerTitle(app *api.QwPaApp) string {
-	return qwPaIcon(app.Icon) + " " + app.Name + " - Alma"
+	return qwPaIcon(app.Icon) + " " + app.Name + " - AlmaLearn"
 }
 
 var c2PaSeq struct {

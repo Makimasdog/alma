@@ -173,7 +173,7 @@ export function getEnhancedEnv(extra?: Record<string, string>): NodeJS.ProcessEn
  * directory and their workspace.
  */
 export function almaScratchDir(): string {
-    const base = process.env.ALMA_USER_DATA_DIR || path.join(os.homedir(), '.config', 'alma');
+    const base = process.env.ALMA_USER_DATA_DIR || path.join(os.homedir(), '.config', 'almalearn');
     const dir = path.join(base, 'scratch');
     try {
         fs.mkdirSync(dir, { recursive: true });

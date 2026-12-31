@@ -238,7 +238,7 @@ export class FeishuBot {
         this.manager = getLarkCliManager(this.brand);
         this.logName = this.brand === 'lark' ? 'lark-bot' : 'feishu-bot';
         this.logTag = this.brand === 'lark' ? '[LarkBot]' : '[FeishuBot]';
-        this.stateFile = path.join(os.homedir(), '.config', 'alma', 'groups', `${this.brand}-state.json`);
+        this.stateFile = path.join(os.homedir(), '.config', 'almalearn', 'groups', `${this.brand}-state.json`);
         this.onMessage = opts.onMessage;
         this.onCommand = opts.onCommand;
         this.goLedger = opts.goLedger;
@@ -611,7 +611,7 @@ export class FeishuBot {
     /** Download a message resource (image/file/audio) to the media dir via lark-cli. */
     private async downloadMessageResource(fileKey: string, messageId: string | undefined, type: 'image' | 'file', ext: string): Promise<string | null> {
         try {
-            const mediaDir = path.join(os.homedir(), '.config', 'alma', 'groups', 'media');
+            const mediaDir = path.join(os.homedir(), '.config', 'almalearn', 'groups', 'media');
             if (!fs.existsSync(mediaDir)) fs.mkdirSync(mediaDir, { recursive: true });
             const fileName = `${this.brand}_${Date.now()}_${fileKey}.${ext}`;
             const localPath = path.join(mediaDir, fileName);

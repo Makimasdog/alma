@@ -181,7 +181,7 @@ export class TelegramBot {
     // Track last bot reply time per group for "cold chat" detection
     private lastBotReplyTime: Map<number, number> = new Map();
     // State file path for persistence
-    private static readonly STATE_FILE = path.join(os.homedir(), '.config', 'alma', 'groups', 'state.json');
+    private static readonly STATE_FILE = path.join(os.homedir(), '.config', 'almalearn', 'groups', 'state.json');
     // Debounce state persistence writes
     private stateSaveTimer: ReturnType<typeof setTimeout> | null = null;
     // Track skipped (unresponded) messages per group
@@ -1167,7 +1167,7 @@ export class TelegramBot {
     ): Promise<{ handled: boolean; imagePaths: string[] }> {
         const imagePaths: string[] = [];
         if (!msg.from) return { handled: false, imagePaths };
-        const mediaDir = path.join(os.homedir(), '.config', 'alma', isGroup ? 'groups' : 'chats', 'media');
+        const mediaDir = path.join(os.homedir(), '.config', 'almalearn', isGroup ? 'groups' : 'chats', 'media');
         if (!fs.existsSync(mediaDir)) fs.mkdirSync(mediaDir, { recursive: true });
         const from = msg.from;
         const handled = await this.nodeMediaBranch({ ...msg, from }, isGroup, msg.message_thread_id, replyContext, fwdPrefix, mediaDir, imagePaths);
@@ -1251,7 +1251,7 @@ export class TelegramBot {
         }
 
         // Persistent media directory for all downloaded files (not /tmp)
-        const mediaDir = path.join(os.homedir(), '.config', 'alma', isGroup ? 'groups' : 'chats', 'media');
+        const mediaDir = path.join(os.homedir(), '.config', 'almalearn', isGroup ? 'groups' : 'chats', 'media');
         if (!fs.existsSync(mediaDir)) fs.mkdirSync(mediaDir, { recursive: true });
 
         // Detect bot being added to a new group
@@ -2074,7 +2074,7 @@ export class TelegramBot {
             const fsMod = await import('fs');
             const pathMod = await import('path');
             const osMod = await import('os');
-            const profileDir = pathMod.default.join(osMod.default.homedir(), '.config', 'alma', 'people');
+            const profileDir = pathMod.default.join(osMod.default.homedir(), '.config', 'almalearn', 'people');
             if (!fsMod.existsSync(profileDir)) fsMod.mkdirSync(profileDir, { recursive: true });
 
             const safeName = (username || displayName)
@@ -2169,7 +2169,7 @@ export class TelegramBot {
             const fsMod = await import('fs');
             const pathMod = await import('path');
             const osMod = await import('os');
-            const profileDir = pathMod.default.join(osMod.default.homedir(), '.config', 'alma', 'people');
+            const profileDir = pathMod.default.join(osMod.default.homedir(), '.config', 'almalearn', 'people');
             const safeName = (username || name)
                 .replace('@', '')
                 .toLowerCase()
@@ -2209,14 +2209,14 @@ export class TelegramBot {
     }
 
     /**
-     * Download and cache a user's profile photo to ~/.config/alma/people/<name>.avatar.telegram.jpg
+     * Download and cache a user's profile photo to ~/.config/almalearn/people/<name>.avatar.telegram.jpg
      */
     async cacheUserAvatar(userId: number, name: string): Promise<string | null> {
         try {
             const fsMod = await import('fs');
             const pathMod = await import('path');
             const osMod = await import('os');
-            const profileDir = pathMod.default.join(osMod.default.homedir(), '.config', 'alma', 'people');
+            const profileDir = pathMod.default.join(osMod.default.homedir(), '.config', 'almalearn', 'people');
             if (!fsMod.existsSync(profileDir)) fsMod.mkdirSync(profileDir, { recursive: true });
 
             const safeName = name
@@ -2439,7 +2439,7 @@ export class TelegramBot {
      * This helps the AI "see" images that were sent before the directed message.
      */
     private collectRecentGroupImages(chatId: number, windowMs: number): string[] {
-        const mediaDir = path.join(os.homedir(), '.config', 'alma', 'groups', 'media');
+        const mediaDir = path.join(os.homedir(), '.config', 'almalearn', 'groups', 'media');
         if (!fs.existsSync(mediaDir)) return [];
         const now = Date.now();
         const prefix = `${chatId}_photo_`;
@@ -2474,7 +2474,7 @@ export class TelegramBot {
             if (!resp.ok) return null;
             const buffer = Buffer.from(await resp.arrayBuffer());
             const ext = fileUrl.includes('.png') ? '.png' : '.jpg';
-            const replyMediaDir = path.join(os.homedir(), '.config', 'alma', 'chats', 'media');
+            const replyMediaDir = path.join(os.homedir(), '.config', 'almalearn', 'chats', 'media');
             if (!fs.existsSync(replyMediaDir)) fs.mkdirSync(replyMediaDir, { recursive: true });
             const localPath = path.join(replyMediaDir, `alma-telegram-reply-photo-${Date.now()}${ext}`);
             await fs.promises.writeFile(localPath, buffer);
@@ -2502,7 +2502,7 @@ export class TelegramBot {
      */
     isUserIgnored(userId: string): boolean {
         try {
-            const ignoreFile = path.join(os.homedir(), '.config', 'alma', 'ignore.json');
+            const ignoreFile = path.join(os.homedir(), '.config', 'almalearn', 'ignore.json');
             if (!fs.existsSync(ignoreFile)) return false;
             const list = JSON.parse(fs.readFileSync(ignoreFile, 'utf-8'));
             const entry = list.find((e: { userId: string }) => String(e.userId) === String(userId));
@@ -2656,7 +2656,7 @@ export class TelegramBot {
         const pending = this.pendingDetection.get(chatId) || [];
         this.pendingDetection.delete(chatId);
         this.detectionDebounce.delete(chatId);
-        const mediaDir = path.join(os.homedir(), '.config', 'alma', chatId < 0 ? 'groups' : 'chats', 'media');
+        const mediaDir = path.join(os.homedir(), '.config', 'almalearn', chatId < 0 ? 'groups' : 'chats', 'media');
         if (!fs.existsSync(mediaDir)) fs.mkdirSync(mediaDir, { recursive: true });
 
         if (pending.length === 0) return;
@@ -2788,7 +2788,7 @@ export class TelegramBot {
 
     /** processDetectionQueue's directed branch: the latest message goes to the normal handler. */
     private async emitDetected(chatId: number, latestSenderName: string, msg: TelegramMessage): Promise<void> {
-        const mediaDir = path.join(os.homedir(), '.config', 'alma', chatId < 0 ? 'groups' : 'chats', 'media');
+        const mediaDir = path.join(os.homedir(), '.config', 'almalearn', chatId < 0 ? 'groups' : 'chats', 'media');
         if (!fs.existsSync(mediaDir)) fs.mkdirSync(mediaDir, { recursive: true });
         const latest = { senderName: latestSenderName };
         {
@@ -2977,7 +2977,7 @@ export class TelegramBot {
             const fsMod = await import('fs');
             const pathMod = await import('path');
             const osMod = await import('os');
-            const logDir = pathMod.default.join(osMod.default.homedir(), '.config', 'alma', 'groups');
+            const logDir = pathMod.default.join(osMod.default.homedir(), '.config', 'almalearn', 'groups');
             if (!fsMod.existsSync(logDir)) fsMod.mkdirSync(logDir, { recursive: true });
 
             const date = new Date(timestamp).toISOString().split('T')[0];
@@ -3000,7 +3000,7 @@ export class TelegramBot {
     }
 
     /**
-     * Append a message to the private chat log file (~/.config/alma/chats/<chatId>_<date>.log).
+     * Append a message to the private chat log file (~/.config/almalearn/chats/<chatId>_<date>.log).
      * Mirrors appendToGroupLog but for 1:1 private chats — enables Alma to search/retrieve DM history.
      */
     async appendToChatLog(
@@ -3025,7 +3025,7 @@ export class TelegramBot {
             const fsMod = await import('fs');
             const pathMod = await import('path');
             const osMod = await import('os');
-            const logDir = pathMod.default.join(osMod.default.homedir(), '.config', 'alma', 'chats');
+            const logDir = pathMod.default.join(osMod.default.homedir(), '.config', 'almalearn', 'chats');
             if (!fsMod.existsSync(logDir)) fsMod.mkdirSync(logDir, { recursive: true });
 
             const date = new Date(timestamp).toISOString().split('T')[0];
@@ -3394,7 +3394,7 @@ neutral|5|普通闲聊`,
 
                 // Write to markdown file
                 const fsMod = await import('fs');
-                const contextDir = path.join(os.homedir(), '.config', 'alma', 'emotions', 'context');
+                const contextDir = path.join(os.homedir(), '.config', 'almalearn', 'emotions', 'context');
                 if (!fsMod.existsSync(contextDir)) fsMod.mkdirSync(contextDir, { recursive: true });
                 const ctxPath = path.join(contextDir, `${chatId}.md`);
                 const content = `---\nmood: ${mood}\nvalence: ${valence}\nupdated: ${new Date().toISOString()}\n---\n\n${reason}\n`;
@@ -3464,7 +3464,7 @@ neutral|5|普通闲聊`,
     }
 
     private async indexStickerSet(setName: string): Promise<void> {
-        const stickerDir = path.join(os.homedir(), '.config', 'alma', 'stickers');
+        const stickerDir = path.join(os.homedir(), '.config', 'almalearn', 'stickers');
         const indexPath = path.join(stickerDir, 'index.json');
 
         // Skip if already indexed on disk
@@ -3577,7 +3577,7 @@ neutral|5|普通闲聊`,
             const fsMod = await import('fs');
             const pathMod = await import('path');
             const osMod = await import('os');
-            const groupsDir = pathMod.default.join(osMod.default.homedir(), '.config', 'alma', 'groups');
+            const groupsDir = pathMod.default.join(osMod.default.homedir(), '.config', 'almalearn', 'groups');
             if (!fsMod.existsSync(groupsDir)) return;
 
             const files = fsMod.readdirSync(groupsDir).filter((f: string) => f.endsWith('.log'));
@@ -3644,7 +3644,7 @@ neutral|5|普通闲聊`,
             const fsMod = await import('fs');
             const pathMod = await import('path');
             const osMod = await import('os');
-            const groupsDir = pathMod.default.join(osMod.default.homedir(), '.config', 'alma', 'groups');
+            const groupsDir = pathMod.default.join(osMod.default.homedir(), '.config', 'almalearn', 'groups');
             if (!fsMod.existsSync(groupsDir)) fsMod.mkdirSync(groupsDir, { recursive: true });
 
             const readmePath = pathMod.default.join(groupsDir, 'README.md');
@@ -3717,7 +3717,7 @@ neutral|5|普通闲聊`,
     }
 
     /**
-     * Load group participation settings from ~/.config/alma/group-settings.json
+     * Load group participation settings from ~/.config/almalearn/group-settings.json
      * Supports global defaults + per-group overrides.
      * Format: { "defaults": { "randomBoostRate": 0.2 }, "groups": { "-100123": { "randomBoostRate": 0.05 } } }
      */
@@ -3730,7 +3730,7 @@ neutral|5|普通闲聊`,
         continueSeconds?: number;
     } {
         try {
-            const settingsPath = path.join(os.homedir(), '.config', 'alma', 'group-settings.json');
+            const settingsPath = path.join(os.homedir(), '.config', 'almalearn', 'group-settings.json');
             if (!fs.existsSync(settingsPath)) return {};
             const data = JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
             const defaults = data.defaults || {};
@@ -3808,7 +3808,7 @@ neutral|5|普通闲聊`,
                 const fsMod = await import('fs');
                 const pathMod = await import('path');
                 const osMod = await import('os');
-                const emotionDir = pathMod.default.join(osMod.default.homedir(), '.config', 'alma', 'emotions');
+                const emotionDir = pathMod.default.join(osMod.default.homedir(), '.config', 'almalearn', 'emotions');
                 const basePath = pathMod.default.join(emotionDir, 'base.md');
                 const ctxPath = pathMod.default.join(emotionDir, 'context', `${chatId}.md`);
                 const parseMood = (content: string) => {
@@ -3889,7 +3889,7 @@ neutral|5|普通闲聊`,
             const aiSaysYes = answer.startsWith('YES');
 
             // Random participation boost: even if AI says NO, chance to join anyway
-            // Rate is configurable via ~/.config/alma/group-settings.json
+            // Rate is configurable via ~/.config/almalearn/group-settings.json
             const groupSettings = this.loadGroupSettings(chatId);
             const boostRate = groupSettings.randomBoostRate ?? 0.2;
             const randomBoost = !aiSaysYes && boostRate > 0 && Math.random() < boostRate;

@@ -118,7 +118,7 @@ func Resolve() (*Launch, error) {
 			}
 		}
 	}
-	return nil, errors.New("no Alma backend found: run the Alma app or alma-server, set ALMA_SERVER_CMD, or run `pnpm build:server` in the repo")
+	return nil, errors.New("no AlmaLearn backend found: run the AlmaLearn app or alma-server, set ALMA_SERVER_CMD, or run `pnpm build:server` in the repo")
 }
 
 func resolveBundle(dir string) *Launch {

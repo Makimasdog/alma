@@ -52,7 +52,7 @@ type sbPersonal struct {
 // conversation, or, when the server says there is none, as the way to
 // start one, as iOS's entry is (Discord: humorce).
 //
-// With Settings → Chat → "Alma card at the top of the sidebar" off there is
+// With Settings → Chat → "AlmaLearn card at the top of the sidebar" off there is
 // no card: her main conversation is a row like any other (Discord:
 // flydreamu2).
 func (a *App) persCardShown() bool {
@@ -78,7 +78,7 @@ func sidebarAlmaCardOn(card, companion any) bool {
 // persName is the personal agent's name: the card's, and the main
 // conversation's wherever a chat is named (title bar, window title,
 // panes, the palette), whatever title its first turn was given.
-func persName() string { return i18n.T("personal.name", "Alma") }
+func persName() string { return i18n.T("personal.name", "AlmaLearn") }
 
 // threadName is the name a thread goes by: Alma's for her main
 // conversation, else its title.
@@ -171,7 +171,7 @@ var persMainCachePath = func() string {
 		if err != nil {
 			return ""
 		}
-		dir = filepath.Join(d, "alma")
+		dir = filepath.Join(d, "almalearn")
 	}
 	return filepath.Join(dir, "native-personal-main.json")
 }

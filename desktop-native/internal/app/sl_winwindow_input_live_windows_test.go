@@ -97,7 +97,7 @@ func TestSlwLiveWindowInput(t *testing.T) {
 		t.Fatalf("%q never listed", title)
 		return 0
 	}
-	targetTitle, coverTitle := "Alma slw input target "+tag, "Alma slw input cover "+tag
+	targetTitle, coverTitle := "AlmaLearn slw input target "+tag, "AlmaLearn slw input cover "+tag
 	start("target", slwInputTargetPS, targetTitle, log, "220", "180")
 	target := find(targetTitle)
 	start("cover", slwInputCoverPS, coverTitle, "190", "150")

@@ -1,6 +1,6 @@
 package app
 
-// Settings → General → "Install Alma's skills for coding agents": on, each
+// Settings → General → "Install AlmaLearn's skills for coding agents": on, each
 // of Alma's skills has its own check under the switch, so a user can keep
 // some out of the agents' folders (general.agentSkillsOff, their names;
 // electron/herdr/send-skill.ts agentSkillsOff). A skill unchecked is not
@@ -51,7 +51,7 @@ func (s *settingsWindow) agentSkillsOff() []string {
 // agentSkillsRow is the switch, and with it on, a check for each skill.
 func (s *settingsWindow) agentSkillsRow(c *ui.Context, p *theme.Palette, cu bool) {
 	const path = "general.installAgentSkills"
-	title := i18n.T("settings.general.installAgentSkills", "Install Alma's skills for coding agents")
+	title := i18n.T("settings.general.installAgentSkills", "Install AlmaLearn's skills for coding agents")
 	on := s.on(path)
 	spec := sRowSpec{title: title, reset: s.resetFor(path), control: func() {
 		if sSwitch(c, p, title, on) {

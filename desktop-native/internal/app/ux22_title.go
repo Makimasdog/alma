@@ -7,17 +7,17 @@ import (
 // The main window's title leads with the open thread's state and name, as
 // T3Code's does (#34697): the Window menu, Mission Control, the taskbar and
 // a screen reader moving between windows then say which chat it is and
-// whether it waits on the user, where every window read "Alma".
+// whether it waits on the user, where every window read "AlmaLearn".
 
-// ux22WindowTitle is the title for the open thread, "Alma" for none.
+// ux22WindowTitle is the title for the open thread, "AlmaLearn" for none.
 func (a *App) ux22WindowTitle() string {
 	t := a.threadByID(a.current)
 	if a.current == "" || t == nil {
-		return "Alma"
+		return "AlmaLearn"
 	}
-	title := a.threadName(t) // Alma's own conversation is just "Alma"
+	title := a.threadName(t) // Alma's own conversation is just "AlmaLearn"
 	if !a.persThread(t.ID) {
-		title += " — Alma"
+		title += " — AlmaLearn"
 	}
 	switch {
 	case a.ux22NeedsInput(a.current):

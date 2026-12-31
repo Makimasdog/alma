@@ -1,7 +1,7 @@
 package app
 
 // Opening a local folder or single file directly in Alma (Discord: Lifesign):
-// via OS "Open with Alma" right-click context menus (Finder / Explorer / Linux
+// via OS "Open with AlmaLearn" right-click context menus (Finder / Explorer / Linux
 // file managers), dropping onto the Alma icon, CLI positional path args, or
 // alma://open?path=... deep links.
 //
@@ -234,7 +234,7 @@ func (a *App) openPathStart(raw string) {
 	}
 	abs, err := filepath.Abs(clean)
 	if err != nil {
-		a.showError(i18n.T("workspace.openPath.failed", "Failed to open in Alma: {{error}}", "error", err.Error()))
+		a.showError(i18n.T("workspace.openPath.failed", "Failed to open in AlmaLearn: {{error}}", "error", err.Error()))
 		a.openPathFinish()
 		return
 	}
@@ -247,7 +247,7 @@ func (a *App) openPathStart(raw string) {
 		case errors.Is(err, os.ErrPermission):
 			a.showError(i18n.T("workspace.openPath.unreadable", "Cannot read path: {{path}}", "path", abs))
 		default:
-			a.showError(i18n.T("workspace.openPath.failed", "Failed to open in Alma: {{error}}", "error", err.Error()))
+			a.showError(i18n.T("workspace.openPath.failed", "Failed to open in AlmaLearn: {{error}}", "error", err.Error()))
 		}
 		a.openPathFinish()
 		return
@@ -262,7 +262,7 @@ func (a *App) openPathStart(raw string) {
 		if errors.Is(err, os.ErrPermission) {
 			a.showError(i18n.T("workspace.openPath.unreadable", "Cannot read path: {{path}}", "path", abs))
 		} else {
-			a.showError(i18n.T("workspace.openPath.failed", "Failed to open in Alma: {{error}}", "error", err.Error()))
+			a.showError(i18n.T("workspace.openPath.failed", "Failed to open in AlmaLearn: {{error}}", "error", err.Error()))
 		}
 		a.openPathFinish()
 		return
@@ -323,7 +323,7 @@ func (a *App) openPathStart(raw string) {
 				if wsErr != nil {
 					msg = wsErr.Error()
 				}
-				a.showError(i18n.T("workspace.openPath.failed", "Failed to open in Alma: {{error}}", "error", msg))
+				a.showError(i18n.T("workspace.openPath.failed", "Failed to open in AlmaLearn: {{error}}", "error", msg))
 				return
 			}
 			a.openPathSyncWorkspace(*ws, created)

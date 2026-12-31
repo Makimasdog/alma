@@ -266,6 +266,6 @@ func TestHdsVersionsOlderAlma(t *testing.T) {
 	t.Cleanup(sh.a.hds.reg.Close)
 	hdsWaitText(t, sh, "Claude Code", "Antigravity", "Install")
 	if !sh.a.hds.versions.old {
-		t.Fatal("the 404 wasn't taken as an older Alma")
+		t.Fatal("the 404 wasn't taken as an older AlmaLearn")
 	}
 }

@@ -77,7 +77,7 @@ func TestPieces(t *testing.T) {
 		RemoteHost: &Host{"box", "me@box"}, SessionScaffold: true, CrewCatalog: "CREW"}
 	f.Persona.UserMdMissing = true
 	p := Assemble(f)
-	for _, s := range []string{"You are Alma", `REMOTE host "box" (ssh me@box)`, "nor are the programs called by skills installed on the user's local computer (every skill but this workspace's own)", "OUTPUTS CONVENTION", "CHRISTMAS EASTER EGG", "CREW", "SETUP NEEDED", "2026-12-24", "UTC+5:30"} {
+	for _, s := range []string{"You are AlmaLearn", `REMOTE host "box" (ssh me@box)`, "nor are the programs called by skills installed on the user's local computer (every skill but this workspace's own)", "OUTPUTS CONVENTION", "CHRISTMAS EASTER EGG", "CREW", "SETUP NEEDED", "2026-12-24", "UTC+5:30"} {
 		if !strings.Contains(p.SystemPrompt, s) && !strings.Contains(p.DynamicContext, s) {
 			t.Errorf("missing %q", s)
 		}
@@ -149,7 +149,7 @@ func TestGather(t *testing.T) {
 	db.Exec(`DELETE FROM app_settings`)
 	w := httptest.NewRecorder()
 	b.ServeHTTP(w, httptest.NewRequest(http.MethodPost, BridgePath, strings.NewReader(`{"threadId":"t","nowMs":1}`)))
-	if !strings.HasPrefix(w.Body.String(), `{"result":{"systemPrompt":"You are Alma — not an assistant`) {
+	if !strings.HasPrefix(w.Body.String(), `{"result":{"systemPrompt":"You are AlmaLearn — not an assistant`) {
 		t.Fatal(w.Body.String()[:100])
 	}
 	b.DB = func() *sql.DB { return nil }

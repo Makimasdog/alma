@@ -312,7 +312,7 @@ What makes each package install over the Electron one
   window, once (marker `<config>/alma-native/electron-imported`):
   - Electron's `window-state.json` becomes mygo's `{"main": …}` (in place
     on macOS and Windows, where Electron's userData is mygo's
-    PathUserData; copied from `~/.config/alma` to `~/.config/Alma` on
+    PathUserData; copied from `~/.config/almalearn` to `~/.config/Alma` on
     Linux), and `quick-chat-window-state.json` is kept;
   - Electron's localStorage (the `file://` origin's LevelDB, UTF-8 and
     UTF-16 values) goes into the native stores: unread threads, the
@@ -324,7 +324,7 @@ What makes each package install over the Electron one
   - electron-updater's download cache (`alma-updater`, and
     `com.yetone.alma.ShipIt` on macOS) is removed.
 
-  The server's data (`~/.config/alma`, `ALMA_DATA_DIR`) is the same
+  The server's data (`~/.config/almalearn`, `ALMA_DATA_DIR`) is the same
   directory Electron's server used, so threads, settings and providers need
   no import. `ALMA_NO_ELECTRON_IMPORT=1` skips the import.
 

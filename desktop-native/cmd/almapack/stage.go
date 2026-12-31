@@ -564,9 +564,9 @@ func (p *packer) stage() error {
 	// mygo.json: desktop-native's, with what packaging adds.
 	ent := filepath.Join(p.wt, "packaging", "entitlements.mac.plist")
 	cfg := map[string]any{
-		"name":       "Alma",
-		"slug":       "alma",
-		"identifier": envOr("ALMA_NATIVE_IDENTIFIER", "com.yetone.alma"),
+		"name":       "AlmaLearn",
+		"slug":       "almalearn",
+		"identifier": envOr("ALMA_NATIVE_IDENTIFIER", "com.almalearn.native"),
 		"version":    p.version,
 		"main":       "github.com/yetone/alma/desktop-native",
 		"icon":       filepath.Join(p.wt, "resources", "icon.png"),

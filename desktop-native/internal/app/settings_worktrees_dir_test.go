@@ -78,7 +78,7 @@ func TestSettingsChatsDir(t *testing.T) {
 	if sh.a.sw.tab != "workspace" || a2Anc.id != "settings-workspace-chats-dir" || !sh.tt.HasText("Chat folder") {
 		t.Fatalf("tab %q anchor %q: %q", sh.a.sw.tab, a2Anc.id, sh.tt.Texts())
 	}
-	if def := sh.a.wsDirDefault("Documents", "Alma"); !strings.HasSuffix(filepath.ToSlash(def), "/Documents/Alma") || !filepath.IsAbs(def) {
+	if def := sh.a.wsDirDefault("Documents", "AlmaLearn"); !strings.HasSuffix(filepath.ToSlash(def), "/Documents/AlmaLearn") || !filepath.IsAbs(def) {
 		t.Errorf("placeholder %q", def)
 	}
 	picked := filepath.Join(t.TempDir(), "big", "chats")

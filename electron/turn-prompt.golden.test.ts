@@ -50,7 +50,7 @@ describe('assembleBasePrompt golden', () => {
         const run = assembleBasePrompt(facts);
         const chat = assembleBasePrompt({ ...facts, headless: false });
         for (const s of [
-            'You are Alma —',
+            'You are AlmaLearn —',
             'BE HONEST ABOUT WHAT YOU ARE',
             'SETUP NEEDED',
             '<notification_protocol>',
@@ -95,11 +95,11 @@ describe('assembleBasePrompt golden', () => {
                 expect(off.dynamicContext).not.toContain(s);
             }
             expect(on.dynamicContext).toContain('EMOTION SYSTEM');
-            for (const s of ['You are Alma — not an assistant', 'PERSONALITY EVOLUTION', 'TRAVEL']) expect(off.systemPrompt).not.toContain(s);
+            for (const s of ['You are AlmaLearn — not an assistant', 'PERSONALITY EVOLUTION', 'TRAVEL']) expect(off.systemPrompt).not.toContain(s);
             for (const s of ['<notification_protocol>', 'DEEP LINKS', 'SKILLS FIRST']) expect(off.systemPrompt).toContain(s);
             expect(off.systemPrompt).not.toContain('HEADLESS');
         }
-        expect(assembleBasePrompt({ ...plain, companionOff: false }).systemPrompt).toContain('You are Alma — not an assistant');
+        expect(assembleBasePrompt({ ...plain, companionOff: false }).systemPrompt).toContain('You are AlmaLearn — not an assistant');
         const soul = assembleBasePrompt(cases.find(c => c.name === 'darwin-soul-companion-off')!.facts);
         expect(soul.systemPrompt).toContain('SOUL: me');
         expect(withoutEvolution('\n\nSOUL: me\n\nPERSONALITY EVOLUTION — x')).toBe('\n\nSOUL: me');

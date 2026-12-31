@@ -21,7 +21,7 @@ import (
 
 func nrTestBots() []api.BotProfile {
 	return []api.BotProfile{
-		{ID: "alma", Slug: "alma", Name: "Alma", Color: "#7c6cf2", IsDefault: true, Enabled: true},
+		{ID: "alma", Slug: "alma", Name: "AlmaLearn", Color: "#7c6cf2", IsDefault: true, Enabled: true},
 		{ID: "b-designer", Slug: "designer", Name: "Designer", Color: "#e0805a", Enabled: true},
 		{ID: "b-pm", Slug: "pm", Name: "Product Manager", Color: "#3fa37a", Enabled: true},
 		{ID: "b-off", Slug: "off", Name: "Sleeper", Color: "#888888", Enabled: false},
@@ -406,7 +406,7 @@ func TestSidebarNewRoomShots(t *testing.T) {
 	}
 }
 
-// yetone, 2026-12-20: a group room's header showed "Alma · Lead" — a group
+// yetone, 2026-12-20: a group room's header showed "AlmaLearn · Lead" — a group
 // chat has no roles. Old lead rooms keep their labels.
 func TestBotRoomRoleSuffix(t *testing.T) {
 	for _, c := range []struct{ mode, role, want string }{

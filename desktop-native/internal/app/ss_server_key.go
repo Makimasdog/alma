@@ -118,7 +118,7 @@ func SafeStorageEnv() []string {
 	select {
 	case cbcKey = <-cbc:
 	case <-deadline.C:
-		log.Printf("[safeStorage] the Keychain did not give Electron Alma's key in %s; its plugin secrets stay sealed", ssKeyWait)
+		log.Printf("[safeStorage] the Keychain did not give Electron AlmaLearn's key in %s; its plugin secrets stay sealed", ssKeyWait)
 	}
 	return ssEnv(key, electronKey, cbcKey)
 }
@@ -133,7 +133,7 @@ func ssElectronCBCKey(dir string) []byte {
 	}
 	k, err := x3SafeStorageCBCKey()
 	if err != nil {
-		log.Printf("[safeStorage] Electron Alma's secrets stay sealed: %v", err)
+		log.Printf("[safeStorage] Electron AlmaLearn's secrets stay sealed: %v", err)
 	}
 	return k
 }

@@ -109,7 +109,7 @@ func TestE2ED3QcNoModel(t *testing.T) {
 }
 
 // TestE2ED3QcStreaming: the Quick Chat reply held mid-stream after
-// "Hello from **native** Alma. ".
+// "Hello from **native** AlmaLearn. ".
 func TestE2ED3QcStreaming(t *testing.T) {
 	base := os.Getenv("ALMA_E2E_URL")
 	if base == "" {

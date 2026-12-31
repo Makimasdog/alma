@@ -20,7 +20,7 @@ func TestBotsPageSaysWhyItIsEmpty(t *testing.T) {
 	var status atomic.Int32
 	status.Store(http.StatusNotFound)
 	bots := []map[string]any{
-		{"id": "alma", "slug": "alma", "name": "Alma", "color": "#1f1f23", "isDefault": true, "enabled": true},
+		{"id": "alma", "slug": "alma", "name": "AlmaLearn", "color": "#1f1f23", "isDefault": true, "enabled": true},
 		{"id": "writer", "slug": "writer", "name": "Writer", "color": "#ec4899", "enabled": true},
 	}
 	sh := newSettingsHarnessWith(t, "bots", 2400, func(w http.ResponseWriter, r *http.Request) bool {
@@ -39,7 +39,7 @@ func TestBotsPageSaysWhyItIsEmpty(t *testing.T) {
 		_ = json.NewEncoder(w).Encode(map[string]any{"bots": bots, "proposals": []any{}, "rooms": []any{}})
 		return true
 	})
-	const why = "Alma's server doesn't answer for bots and rooms right now. Restart Alma; if that doesn't help, install the latest version again."
+	const why = "AlmaLearn's server doesn't answer for bots and rooms right now. Restart AlmaLearn; if that doesn't help, install the latest version again."
 	read := func() {
 		t.Helper()
 		sh.until(t, "the answer", func() bool { return sh.a.bots.loaded && !sh.a.bots.loading })
@@ -74,8 +74,8 @@ func TestServerProblemToast(t *testing.T) {
 		title, desc string
 	}{
 		{p: sidecar.Problem{}},
-		{sidecar.Problem{Stale: "0.4.3062"}, "The update didn't finish", "Alma's server is still 0.4.3062. Quit Alma and install the latest version over it."},
-		{sidecar.Problem{Missing: true}, "Alma's server is missing", "An antivirus may have removed it. Quit Alma and install the latest version over it."},
+		{sidecar.Problem{Stale: "0.4.3062"}, "The update didn't finish", "AlmaLearn's server is still 0.4.3062. Quit AlmaLearn and install the latest version over it."},
+		{sidecar.Problem{Missing: true}, "AlmaLearn's server is missing", "An antivirus may have removed it. Quit AlmaLearn and install the latest version over it."},
 	} {
 		a, _ := liveApp()
 		tt := ui.NewTester(a.View, 1200, 800)
