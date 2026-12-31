@@ -98,9 +98,9 @@ func TestGd1SettingsRoundTrip(t *testing.T) {
 		gd1Eq(t, fresh["remoteLaunch"], map[string]any{"openOnLaunch": "local", "clientOnly": false})
 	})
 	t.Run("--client-only works for one launch without the setting", func(t *testing.T) {
-		gd1Eq(t, gd1ClientOnlyRequested([]string{"/Applications/Alma.app", "--client-only"}, gd1Settings(nil)), true)
-		gd1Eq(t, gd1ClientOnlyRequested([]string{"/Applications/Alma.app"}, gd1Settings(func(s *gd1RemoteLaunch) { s.ClientOnly = true })), true)
-		gd1Eq(t, gd1ClientOnlyRequested([]string{"/Applications/Alma.app"}, gd1Settings(nil)), false)
+		gd1Eq(t, gd1ClientOnlyRequested([]string{"/Applications/AlmaLearn.app", "--client-only"}, gd1Settings(nil)), true)
+		gd1Eq(t, gd1ClientOnlyRequested([]string{"/Applications/AlmaLearn.app"}, gd1Settings(func(s *gd1RemoteLaunch) { s.ClientOnly = true })), true)
+		gd1Eq(t, gd1ClientOnlyRequested([]string{"/Applications/AlmaLearn.app"}, gd1Settings(nil)), false)
 	})
 }
 
@@ -223,7 +223,7 @@ db.close();`
 
 // TestGd1RunLocallyOpensLocal: a client-only computer that was in a host
 // (lastWindow "remote", openOnLaunch the default "lastRemote") and chooses
-// "Run Alma locally" restarts into this computer's window. It used to only
+// "Run AlmaLearn locally" restarts into this computer's window. It used to only
 // turn clientOnly off, so the restart opened the host again with this
 // computer's window hidden, and there was no way back to it.
 func TestGd1RunLocallyOpensLocal(t *testing.T) {

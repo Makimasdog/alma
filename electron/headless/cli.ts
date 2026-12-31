@@ -6,7 +6,7 @@
  * start instantly and never open the database a running server owns.
  */
 
-export const DEFAULT_PORT = 23001;
+export const DEFAULT_PORT = 23101;
 export const DEFAULT_RELAY_URL = 'https://relay.alma.now';
 export const RELAY_TOKEN_PAGE = 'https://community.alma.now/connect-desktop';
 

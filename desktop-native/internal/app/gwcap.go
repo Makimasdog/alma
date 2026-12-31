@@ -1,6 +1,6 @@
 package app
 
-// Window capture ("screenshot Alma beautifully"): WindowCaptureDialog.tsx,
+// Window capture ("screenshot AlmaLearn beautifully"): WindowCaptureDialog.tsx,
 // lib/windowCapture.ts, lib/captureBackgrounds.ts,
 // lib/captureRedactionCandidates.ts and services/windowCaptureService.ts.
 //
@@ -166,7 +166,7 @@ func gwcDataDir() string {
 		if err != nil {
 			return ""
 		}
-		dir = filepath.Join(d, "alma")
+		dir = filepath.Join(d, "almalearn")
 	}
 	return dir
 }
@@ -431,10 +431,10 @@ var gwcWindowState = func(a *App) error {
 		return nil
 	}
 	if a.win.IsMinimized() {
-		return errors.New(i18n.T("capture.minimized", "The Alma window is minimized — restore it and try again"))
+		return errors.New(i18n.T("capture.minimized", "The AlmaLearn window is minimized — restore it and try again"))
 	}
 	if !a.win.IsVisible() {
-		return errors.New(i18n.T("capture.hidden", "The Alma window is hidden — show it and try again"))
+		return errors.New(i18n.T("capture.hidden", "The AlmaLearn window is hidden — show it and try again"))
 	}
 	return nil
 }
@@ -923,9 +923,9 @@ func (a *App) gwcCopy() {
 	})
 }
 
-// gwcFileName is defaultCaptureFileName: "Alma 2026-08-18 at 14.30.45.png".
+// gwcFileName is defaultCaptureFileName: "AlmaLearn 2026-08-18 at 14.30.45.png".
 func gwcFileName(t time.Time) string {
-	return "Alma " + t.Format("2006-01-02") + " at " + t.Format("15.04.05") + ".png"
+	return "AlmaLearn " + t.Format("2006-01-02") + " at " + t.Format("15.04.05") + ".png"
 }
 
 // gwcSave is handleSave: the save dialog, then a "Saved" toast whose

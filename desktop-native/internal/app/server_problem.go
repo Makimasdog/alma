@@ -25,10 +25,10 @@ func (a *App) ServerProblem(p sidecar.Problem) {
 	T := i18n.T
 	a.update(func() {
 		title := T("serverProblem.staleTitle", "The update didn't finish")
-		desc := T("serverProblem.stale", "Alma's server is still {{version}}. Quit Alma and install the latest version over it.", "version", p.Stale)
+		desc := T("serverProblem.stale", "AlmaLearn's server is still {{version}}. Quit AlmaLearn and install the latest version over it.", "version", p.Stale)
 		if p.Missing {
-			title = T("serverProblem.missingTitle", "Alma's server is missing")
-			desc = T("serverProblem.missing", "An antivirus may have removed it. Quit Alma and install the latest version over it.")
+			title = T("serverProblem.missingTitle", "AlmaLearn's server is missing")
+			desc = T("serverProblem.missing", "An antivirus may have removed it. Quit AlmaLearn and install the latest version over it.")
 		}
 		it := a.pushToast(toastError, title, desc)
 		it.action = T("serverProblem.download", "Download")
@@ -56,7 +56,7 @@ func botsFailure(errs ...error) string {
 		}
 		var ae *api.Error
 		if errors.As(err, &ae) && ae.Status == http.StatusNotFound {
-			return i18n.T("settings.bots.unanswered", "Alma's server doesn't answer for bots and rooms right now. Restart Alma; if that doesn't help, install the latest version again.")
+			return i18n.T("settings.bots.unanswered", "AlmaLearn's server doesn't answer for bots and rooms right now. Restart AlmaLearn; if that doesn't help, install the latest version again.")
 		}
 		return d6ErrText(err)
 	}

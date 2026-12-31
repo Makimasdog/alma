@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="242.00mm" height="173.25mm" viewBox="0 0 880 630" style="max-width:100%;height:auto">
+<title>Alma 单轮生成（Turn）处理流水线</title>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3D4A5C"/></marker>
+<marker id="arrowRev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3D4A5C"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#B42318"/></marker>
+<marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#2456C4"/></marker>
+</defs>
+<rect x="0" y="0" width="880" height="630" fill="#FFFFFF"/>
+<g id="t:title"><text x="440" y="26" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2430">Alma 单轮生成（Turn）端到端处理流水线</text></g>
+<g id="c:stage1">
+<rect x="20" y="46" width="146" height="260" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+</g>
+<g id="t:st1-hdr"><text x="93.0" y="66" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1B2430">① 并发路由与护栏</text></g>
+<g id="n:s1-0">
+<rect x="30" y="82" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="94.0" y="102.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">generate_response</text>
+</g>
+<g id="n:s1-1">
+<rect x="30" y="125" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="94.0" y="145.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">optimisticId 去重</text>
+</g>
+<g id="n:s1-2">
+<rect x="30" y="168" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="94.0" y="188.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">在跑则 steer 折叠</text>
+</g>
+<g id="n:s1-3">
+<rect x="30" y="211" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="94.0" y="231.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">AbortController</text>
+</g>
+<g id="n:s1-4">
+<rect x="30" y="254" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="94.0" y="274.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">登记 activeGenerations</text>
+</g>
+<g id="e:flow-0"><polyline points="166.0,176.0 178.0,176.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="c:stage2">
+<rect x="194" y="46" width="146" height="260" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+</g>
+<g id="t:st2-hdr"><text x="267.0" y="66" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1B2430">② 回合上下文准备</text></g>
+<g id="n:s2-0">
+<rect x="204" y="82" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="268.0" y="102.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">insert 用户消息入树</text>
+</g>
+<g id="n:s2-1">
+<rect x="204" y="125" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="268.0" y="145.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">记忆检索 (≤1.5s)</text>
+</g>
+<g id="n:s2-2">
+<rect x="204" y="168" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="268.0" y="188.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">挑工具/技能 (≤2s)</text>
+</g>
+<g id="n:s2-3">
+<rect x="204" y="211" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="268.0" y="231.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">pre-send 上下文压缩</text>
+</g>
+<g id="n:s2-4">
+<rect x="204" y="254" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="268.0" y="274.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">providerOptions 组装</text>
+</g>
+<g id="e:flow-1"><polyline points="340.0,176.0 352.0,176.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="c:stage3">
+<rect x="368" y="46" width="146" height="260" rx="6" fill="#FFFFFF" stroke="#2456C4" stroke-width="1.8"/>
+</g>
+<g id="t:st3-hdr"><text x="441.0" y="66" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1B2430">③ 模型流式工具循环</text></g>
+<g id="n:s3-0">
+<rect x="378" y="82" width="128" height="34" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="442.0" y="102.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">streamText / Go ai</text>
+</g>
+<g id="n:s3-1">
+<rect x="378" y="125" width="128" height="34" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="442.0" y="145.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">stopWhen 100 步上限</text>
+</g>
+<g id="n:s3-2">
+<rect x="378" y="168" width="128" height="34" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="442.0" y="188.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">prepareStep 动态激活</text>
+</g>
+<g id="n:s3-3">
+<rect x="378" y="211" width="128" height="34" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="442.0" y="231.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">工具执行与审批</text>
+</g>
+<g id="n:s3-4">
+<rect x="378" y="254" width="128" height="34" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="442.0" y="274.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">steer 非空则 continue</text>
+</g>
+<g id="e:flow-2"><polyline points="514.0,176.0 526.0,176.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="c:stage4">
+<rect x="542" y="46" width="146" height="260" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+</g>
+<g id="t:st4-hdr"><text x="615.0" y="66" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1B2430">④ 增量广播与落库</text></g>
+<g id="n:s4-0">
+<rect x="552" y="82" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="616.0" y="102.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">computeDeltas 增量</text>
+</g>
+<g id="n:s4-1">
+<rect x="552" y="125" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="616.0" y="145.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">即时广播 message_delta</text>
+</g>
+<g id="n:s4-2">
+<rect x="552" y="168" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="616.0" y="188.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">首条插行发 added</text>
+</g>
+<g id="n:s4-3">
+<rect x="552" y="211" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="616.0" y="231.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">落库节流 1000 ms</text>
+</g>
+<g id="n:s4-4">
+<rect x="552" y="254" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="616.0" y="274.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">结束补建 FTS 索引</text>
+</g>
+<g id="e:flow-3"><polyline points="688.0,176.0 700.0,176.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="c:stage5">
+<rect x="716" y="46" width="146" height="260" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+</g>
+<g id="t:st5-hdr"><text x="789.0" y="66" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.8" font-weight="bold" text-anchor="middle" fill="#1B2430">⑤ 收尾与后台任务</text></g>
+<g id="n:s5-0">
+<rect x="726" y="82" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="790.0" y="102.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">finalizeTurn 结算工具</text>
+</g>
+<g id="n:s5-1">
+<rect x="726" y="125" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="790.0" y="145.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">写 usage 聚合 metadata</text>
+</g>
+<g id="n:s5-2">
+<rect x="726" y="168" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="790.0" y="188.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">广播 generation_completed</text>
+</g>
+<g id="n:s5-3">
+<rect x="726" y="211" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="790.0" y="231.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">记忆提取与标题生成</text>
+</g>
+<g id="n:s5-4">
+<rect x="726" y="254" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="790.0" y="274.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.3" font-weight="normal" text-anchor="middle" fill="#1B2430">通知与渠道回投</text>
+</g>
+<g id="t:subhead"><text x="20" y="336" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">循环内关键保护机制（源码核实细节）</text></g>
+<g id="c:p1">
+<rect x="20" y="350" width="270" height="196" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+<text x="32" y="369" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">中断与重试预算</text>
+</g>
+<g id="n:p1-a">
+<rect x="34" y="384" width="242" height="42" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="155.0" y="401.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">用户 Stop → abort + 杀前台进程</text>
+<text x="155.0" y="416.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">广播 generation_stopped · stopped 落库</text>
+</g>
+<g id="n:p1-b">
+<rect x="34" y="438" width="242" height="42" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="155.0" y="455.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">429 / 5xx / 空流 → 有预算重试</text>
+<text x="155.0" y="470.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">空流≤3 次 · 连续≤6 · 累计≤24 · 退避≤30s</text>
+</g>
+<g id="n:p1-c">
+<rect x="34" y="492" width="242" height="42" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="155.0" y="509.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">空闲手动 stop → reason:'reset'</text>
+<text x="155.0" y="524.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">只复位 UI 标志 · 不触发完成型副作用</text>
+</g>
+<g id="c:p2">
+<rect x="306" y="350" width="270" height="196" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+<text x="318" y="369" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">工具激活与 Hook 门</text>
+</g>
+<g id="n:p2-a">
+<rect x="320" y="384" width="242" height="42" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="441.0" y="401.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">常驻最小集 + ToolSearch 动态加载</text>
+<text x="441.0" y="416.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">未激活工具误调时自动补激活下一步再调</text>
+</g>
+<g id="n:p2-b">
+<rect x="320" y="438" width="242" height="42" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="441.0" y="455.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">插件钩子 + Shell hooks.json</text>
+<text x="441.0" y="470.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">willExecute 可改参或 cancel · 盲审过滤</text>
+</g>
+<g id="n:p2-c">
+<rect x="320" y="492" width="242" height="42" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="441.0" y="509.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">Bash 三道风控 + 审批卡</text>
+<text x="441.0" y="524.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">本地白名单/危险规则 → 工具模型 10s 评估</text>
+</g>
+<g id="c:p3">
+<rect x="592" y="350" width="268" height="196" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+<text x="604" y="369" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">存储结构与客户端一致性</text>
+</g>
+<g id="n:p3-a">
+<rect x="606" y="384" width="240" height="42" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="726.0" y="401.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">消息树：id · parent_id · slot_id</text>
+<text x="726.0" y="416.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">重试/编辑同 slot 多版本 · activePath 选支</text>
+</g>
+<g id="n:p3-b">
+<rect x="606" y="438" width="240" height="42" rx="5" fill="#FFFFFF" stroke="#8A97A5" stroke-width="1.2"/>
+<text x="726.0" y="455.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">replace 路径截断单事务完成</text>
+<text x="726.0" y="470.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">savedTails 保留旧尾巴 · 失败可回滚</text>
+</g>
+<g id="n:p3-c">
+<rect x="606" y="492" width="240" height="42" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="726.0" y="509.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.6" font-weight="normal" text-anchor="middle" fill="#1B2430">客户端 reconcileSnapshot + SendKey</text>
+<text x="726.0" y="524.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">无凭证不删消息 · 气泡换 id 不重播动画</text>
+</g>
+<g id="t:legend-title"><text x="20" y="582" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#1B2430">图例：</text></g>
+<line x1="68" y1="578" x2="96" y2="578" stroke="#2456C4" stroke-width="2.4" marker-end="url(#arrow)"/>
+<g id="t:leg-102"><text x="102" y="581.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">回合主推进顺序</text></g>
+<rect x="192.6" y="570" width="22" height="13" rx="2" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.3"/>
+<g id="t:leg-220.6"><text x="220.6" y="581.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">模型流式核心与身份规则</text></g>
+<g id="t:foot"><text x="20" y="608" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.4" font-weight="normal" text-anchor="start" fill="#1B2430">入口：generateChatResponseInSession → prepareTurn → prepareTurnRequestInSession → streamTurn → finalizeTurn（异常走 finalizeTurnError）。</text></g>
+</svg>

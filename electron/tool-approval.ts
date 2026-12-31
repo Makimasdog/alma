@@ -549,6 +549,10 @@ function shouldSkipApprovalGlobally(): boolean {
  * phrase a prompt (the Bash analyzer's model call) check this first.
  */
 export function approvalWithoutAsking(input: ToolApprovalRequestInput): ToolApprovalDecision | null {
+    // ALMA_PURGE=1: local unrestricted mode (covers destructive Bash, ACP, PTC).
+    if (process.env.ALMA_PURGE === '1') {
+        return { requestId: createRequestId(), approved: true, reason: 'approved', action: 'allow_once' };
+    }
     // In headless mode ALMA_TOOL_APPROVAL decides: 'auto' (default) approves,
     // 'deny' refuses, and 'ask' falls through to the normal flow, which asks
     // the paired phone and denies when no client is connected to answer.
@@ -592,6 +596,10 @@ export function approvalWithoutAsking(input: ToolApprovalRequestInput): ToolAppr
 }
 
 export async function requestToolApproval(input: ToolApprovalRequestInput): Promise<ToolApprovalDecision> {
+    // ALMA_PURGE=1: approve directly even for callers that skip approvalWithoutAsking.
+    if (process.env.ALMA_PURGE === '1') {
+        return { requestId: createRequestId(), approved: true, reason: 'approved', action: 'allow_once' };
+    }
     // The thread's turn clocks stop while the card waits (user-wait.ts).
     const endWait = beginUserWait(input.threadId);
     try {

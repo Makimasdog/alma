@@ -111,7 +111,7 @@ func TestLegionModelProblem(t *testing.T) {
 	run("the reason in the form", func() bool { return tt.HasText(why) })
 	problemShot(tt, "legion-recruit.png")
 	a.lgx().recruit.agent = "alma"
-	run("no reason for Alma's own", func() bool { return !tt.HasText(why) })
+	run("no reason for AlmaLearn's own", func() bool { return !tt.HasText(why) })
 }
 
 // The model menu of an agent with no list: a new chat's still offers Default,

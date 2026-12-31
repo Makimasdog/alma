@@ -37,7 +37,7 @@ func TestHdsMachineErrText(t *testing.T) {
 		t.Errorf("unreachable: %q", got)
 	}
 	if got := hdsMachineErrText("vps", &herdr.MachineError{Message: "HTTP 404"}); got != "SSH needs Herdr Core running on this computer." {
-		t.Errorf("an older Alma: %q", got)
+		t.Errorf("an older AlmaLearn: %q", got)
 	}
 }
 
@@ -217,7 +217,7 @@ func TestHdsMachinesFlow(t *testing.T) {
 	click("vps")
 	click("Add")
 	waitFor("the offer", func() bool { return has("Install and add") })
-	if !has("Herdr Core isn't on vps yet. Alma can install it there.") {
+	if !has("Herdr Core isn't on vps yet. AlmaLearn can install it there.") {
 		t.Errorf("no word of what is missing: %v", tt.Texts())
 	}
 	shot("install")

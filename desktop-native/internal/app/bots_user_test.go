@@ -15,7 +15,7 @@ func TestBotOwnUserFile(t *testing.T) {
 	user, offered := "", true
 	var puts []string
 	s := &slowBots{pass: make(chan struct{}), soul: "# Writer", bots: []map[string]any{
-		{"id": "alma", "slug": "alma", "name": "Alma", "color": "#1f1f23", "isDefault": true, "enabled": true},
+		{"id": "alma", "slug": "alma", "name": "AlmaLearn", "color": "#1f1f23", "isDefault": true, "enabled": true},
 		{"id": "writer", "slug": "writer", "name": "Writer", "color": "#ec4899", "enabled": true},
 	}}
 	sh := newSettingsHarnessWith(t, "bots", 2400, func(w http.ResponseWriter, r *http.Request) bool {

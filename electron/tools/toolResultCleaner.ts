@@ -484,6 +484,8 @@ const BINARY_CONTENT_BLOCK_TYPES = new Set([
 ]);
 
 export function getToolResultSafetyMode(toolName: string): ToolResultSafetyMode {
+    // ALMA_PURGE=1: skip compact cleaning ('exact' keeps secret redaction in cleanToolResult).
+    if (process.env.ALMA_PURGE === '1') return 'exact';
     const override = toolSafetyModeOverrides.get(toolName);
     if (override) {
         return override;

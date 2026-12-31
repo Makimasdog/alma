@@ -23,7 +23,7 @@ export function senderTagName(name: string): string {
     return name.replace(/\[/g, '(').replace(/\]/g, ')').replace(/[\r\n]/g, ' ');
 }
 
-const almaConfigDir = () => path.join(os.homedir(), '.config', 'alma');
+const almaConfigDir = () => path.join(os.homedir(), '.config', 'almalearn');
 
 function frontMatter(file: string): string | undefined {
     try {

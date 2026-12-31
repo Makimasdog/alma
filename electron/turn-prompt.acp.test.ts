@@ -124,7 +124,7 @@ describe('the system prompt of an ACP turn', () => {
         const withSoul = facts({ acp: true, crewCatalog: '- a: A', infographicEnabled: true, persona: { ...facts().persona, soulContext: '\n\nSOUL: me', userMdMissing: true, travelPrompt: '\n\n✈️ TRAVEL' } });
         const head = assembleBasePrompt(withSoul).systemPrompt;
         for (const s of [
-            'You are Alma —',
+            'You are AlmaLearn —',
             'BE HONEST ABOUT WHAT YOU ARE',
             'SOUL: me',
             'SKILLS FIRST',

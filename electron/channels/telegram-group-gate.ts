@@ -12,7 +12,7 @@ export class TelegramGroupGate {
     private ids: number[] | null = null;
     private seeded = false;
 
-    constructor(private readonly file = path.join(os.homedir(), '.config', 'alma', 'groups', 'allowed.json')) {}
+    constructor(private readonly file = path.join(os.homedir(), '.config', 'almalearn', 'groups', 'allowed.json')) {}
 
     private load(): number[] {
         if (this.ids) return this.ids;

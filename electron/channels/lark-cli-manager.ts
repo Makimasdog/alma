@@ -55,7 +55,7 @@ interface RunResult {
 }
 
 const FALLBACK_CLI_VERSION = '1.0.51';
-const INSTALL_DIR = path.join(os.homedir(), '.config', 'alma', 'lark-cli');
+const INSTALL_DIR = path.join(os.homedir(), '.config', 'almalearn', 'lark-cli');
 const QR_URL_RE = /https?:\/\/[^\s'"]+\/page\/cli\?[^\s'"]+/;
 
 function debugLog(msg: string, ...args: unknown[]) {

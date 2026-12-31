@@ -93,7 +93,7 @@ export function setPtcApiBaseUrl(url: string): void {
 }
 
 export function getPtcApiBaseUrl(): string {
-    return ptcApiBaseUrl || process.env.ALMA_API_URL || 'http://localhost:23001';
+    return ptcApiBaseUrl || process.env.ALMA_API_URL || 'http://localhost:23101';
 }
 
 /**
@@ -161,7 +161,7 @@ function resolveAlmaBin(explicit?: string): string {
 function buildPreamble(): string {
     return `// ===== Alma PTC preamble (injected) =====
 import { execSync as __almaExec } from 'node:child_process';
-const __ALMA_API = process.env.ALMA_API_URL || 'http://localhost:23001';
+const __ALMA_API = process.env.ALMA_API_URL || 'http://localhost:23101';
 const __PTC_SESSION = process.env.ALMA_PTC_SESSION || '';
 const __PTC_TOKEN = process.env.ALMA_PTC_TOKEN || '';
 const __ALMA_BIN = process.env.ALMA_BIN || 'alma';
@@ -335,7 +335,7 @@ export function ptcCloseSession(sessionId: string, stdoutTokens: number): { tool
  * @param siblingTools the full resolved tool map for this request (run_script is filtered out)
  */
 export function createPtcExecutorTool(siblingTools: Record<string, unknown>, opts: PtcExecutorOptions = {}): unknown {
-    const apiBaseUrl = opts.apiBaseUrl || process.env.ALMA_API_URL || 'http://localhost:23001';
+    const apiBaseUrl = opts.apiBaseUrl || process.env.ALMA_API_URL || 'http://localhost:23101';
     const almaBin = resolveAlmaBin(opts.almaBin);
     const toolNames = Object.keys(siblingTools);
     const state: PtcExecutorState = { siblingTools, apiBaseUrl, almaBin };

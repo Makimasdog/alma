@@ -5010,7 +5010,7 @@ export class APIServer {
     private mobileRelayOAuth = new MobileRelayOAuthFlow(ALMA_COMMUNITY_URL);
     private readonly isDaemon: boolean;
 
-    constructor(port: number = 23001) {
+    constructor(port: number = 23101) {
         this.port = port;
         const daemonEnv = (process.env.ALMA_DAEMON || '').trim().toLowerCase();
         this.isDaemon = daemonEnv === '1' || daemonEnv === 'true' || daemonEnv === 'yes';
@@ -8455,7 +8455,7 @@ export class APIServer {
         // Check local TTS availability
         this.app.get('/api/tts/local-status', async (_req, res) => {
             try {
-                const ttsDir = path.join(os.homedir(), '.config', 'alma', 'tts');
+                const ttsDir = path.join(os.homedir(), '.config', 'almalearn', 'tts');
                 const hasPython = hasSystemPython();
                 const hasUv = resolveUvPath() !== null;
                 const isAppleSilicon = process.arch === 'arm64' && process.platform === 'darwin';
@@ -8569,7 +8569,7 @@ export class APIServer {
 
             try {
                 const { spawn } = await import('child_process');
-                const ttsDir = path.join(os.homedir(), '.config', 'alma', 'tts');
+                const ttsDir = path.join(os.homedir(), '.config', 'almalearn', 'tts');
                 const modelsDir = path.join(ttsDir, 'models');
 
                 // Check prerequisites
@@ -8753,7 +8753,7 @@ export class APIServer {
                 const provider = settings.tts?.provider || 'local';
 
                 if (provider === 'local') {
-                    const ttsDir = path.join(os.homedir(), '.config', 'alma', 'tts');
+                    const ttsDir = path.join(os.homedir(), '.config', 'almalearn', 'tts');
                     const python = resolvePythonPath(ttsDir);
                     const script = path.join(ttsDir, 'tts_cli.py');
                     const outputPath = path.join(os.tmpdir(), `alma-tts-test-${Date.now()}.wav`);
@@ -19367,7 +19367,7 @@ Write it in the same language as the user's message (or the agent's reply if the
             const usersMap = new Map<string, { id: string; firstName: string; username?: string }>();
 
             // Source 1: People profiles with telegram_id
-            const peopleDir = path.join(os.homedir(), '.config', 'alma', 'people');
+            const peopleDir = path.join(os.homedir(), '.config', 'almalearn', 'people');
             if (fs.existsSync(peopleDir)) {
                 for (const file of fs.readdirSync(peopleDir).filter(f => f.endsWith('.md'))) {
                     const content = fs.readFileSync(path.join(peopleDir, file), 'utf-8');
@@ -19388,7 +19388,7 @@ Write it in the same language as the user's message (or the agent's reply if the
             }
 
             // Source 2: Telegram bot state file (group histories have userId)
-            const stateFile = path.join(os.homedir(), '.config', 'alma', 'groups', 'telegram-state.json');
+            const stateFile = path.join(os.homedir(), '.config', 'almalearn', 'groups', 'telegram-state.json');
             if (fs.existsSync(stateFile)) {
                 try {
                     const state = JSON.parse(fs.readFileSync(stateFile, 'utf-8'));
@@ -19411,7 +19411,7 @@ Write it in the same language as the user's message (or the agent's reply if the
             }
 
             // Source 3: Private chat logs directory
-            const chatsDir = path.join(os.homedir(), '.config', 'alma', 'chats');
+            const chatsDir = path.join(os.homedir(), '.config', 'almalearn', 'chats');
             if (fs.existsSync(chatsDir)) {
                 for (const file of fs.readdirSync(chatsDir).filter(f => f.endsWith('.log'))) {
                     const chatIdMatch = file.match(/^(\d+)_/);
@@ -36423,7 +36423,7 @@ ${memoryList}`;
     }
 
     private getPeopleDir(): string {
-        return path.join(os.homedir(), '.config', 'alma', 'people');
+        return path.join(os.homedir(), '.config', 'almalearn', 'people');
     }
 
     /**
@@ -38144,7 +38144,7 @@ ${memoryList}`;
             getTaskFn = getTask;
             isTaskStatusActiveFn = isTaskStatusActive;
 
-            // Refresh from ~/.config/alma/tasks/tasks.json so tasks created or
+            // Refresh from ~/.config/almalearn/tasks/tasks.json so tasks created or
             // settled by Go in a Node-less turn are visible and up to date here.
             const originalTask = syncTaskFromDisk(taskId);
             if (!originalTask) {
@@ -39221,7 +39221,7 @@ ${memoryList}`;
         }
     }
 
-    // MCP Server endpoints - based on config file ~/.config/alma/mcp.json
+    // MCP Server endpoints - based on config file ~/.config/almalearn/mcp.json
     private async getMCPServers(_req: express.Request, res: express.Response) {
         try {
             const config = mcpClientManager.getConfig();

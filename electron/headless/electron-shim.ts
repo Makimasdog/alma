@@ -23,12 +23,12 @@ function getDefaultUserDataPath(): string {
     if (process.env.ALMA_DATA_DIR) return process.env.ALMA_DATA_DIR;
     switch (process.platform) {
         case 'darwin':
-            return path.join(os.homedir(), 'Library', 'Application Support', 'alma');
+            return path.join(os.homedir(), 'Library', 'Application Support', 'almalearn');
         case 'win32':
-            return path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'alma');
+            return path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'almalearn');
         default:
             // Linux / FreeBSD — follow XDG
-            return path.join(process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local', 'share'), 'alma');
+            return path.join(process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local', 'share'), 'almalearn');
     }
 }
 
@@ -66,7 +66,7 @@ export const app = {
         return process.env.ALMA_APP_PATH || process.cwd();
     },
     getName(): string {
-        return 'alma';
+        return 'AlmaLearn';
     },
     getVersion(): string {
         return process.env.ALMA_VERSION || '0.0.0-headless';

@@ -23,7 +23,7 @@ const BRIDGE_SOURCE = String.raw`
 'use strict';
 const fs = require('node:fs');
 const TOOLS_FILE = process.env.ALMA_TOOLS_FILE;
-const API = (process.env.ALMA_API_URL || 'http://localhost:23001').replace(/\/$/, '');
+const API = (process.env.ALMA_API_URL || 'http://localhost:23101').replace(/\/$/, '');
 const THREAD_ID = process.env.ALMA_THREAD_ID || 'claude-subscription';
 
 function loadTools() {

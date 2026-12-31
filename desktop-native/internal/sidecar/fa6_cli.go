@@ -64,7 +64,7 @@ func fa6CLIWrapper(bundle, home, localAppData, goos, appImage string) (path, con
 	}
 	if goos == "windows" {
 		bun := filepath.Join(res, "bun", "bun.exe")
-		return filepath.Join(localAppData, "Alma", "bin", "alma.cmd"), "@echo off\r\n\"" + bun + "\" \"" + cli + "\" %*\r\n", true
+		return filepath.Join(localAppData, "AlmaLearn", "bin", "alma.cmd"), "@echo off\r\n\"" + bun + "\" \"" + cli + "\" %*\r\n", true
 	}
 	bun := filepath.Join(res, "bun", "bun")
 	return filepath.Join(home, ".local", "bin", "alma"), fa6PosixWrapper(bun, cli, appImage), true
@@ -82,7 +82,7 @@ func fa6PosixWrapper(bun, cli, appImage string) string {
 	return strings.Join([]string{
 		"#!/bin/bash",
 		"if [ ! -x \"" + fa6ShellQuote(bun) + "\" ]; then",
-		"    echo \"alma: Alma is not running. Start it first: \\\"" + img + "\\\"\" >&2",
+		"    echo \"alma: AlmaLearn is not running. Start it first: \\\"" + img + "\\\"\" >&2",
 		"    echo \"      App flags go to the AppImage itself, e.g. \\\"" + img + "\\\" --ozone-platform=x11\" >&2",
 		"    exit 1",
 		"fi",

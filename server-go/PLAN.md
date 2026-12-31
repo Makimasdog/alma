@@ -1842,7 +1842,7 @@ Left in Node:
   the LLM merges and the /ws/memory events.
 - All cron routes. CronService keeps jobs in memory with timers, retry
   timers, active isolated generations and run records, and mirrors them to
-  ~/.config/alma/cron/jobs.json. Every mutation reschedules timers, and
+  ~/.config/almalearn/cron/jobs.json. Every mutation reschedules timers, and
   remove stops a running generation. Go writing jobs.json would race
   Node's saveJobsSync of its in-memory array. A "port" that calls a bridge
   to make Node mutate is the Node route with an extra hop.
@@ -2210,7 +2210,7 @@ state (bots, task manager, conversation snapshots, the personal agent).
 ### Cron in Go (`internal/cron`)
 
 - **Store:** jobs.json and runs.json under the same CRON_DIR rule
-  (`ALMA_USER_DATA_DIR/cron` for unpackaged dev, else `~/.config/alma/cron`).
+  (`ALMA_USER_DATA_DIR/cron` for unpackaged dev, else `~/.config/almalearn/cron`).
   Jobs are kept as ordered jsonx objects so unknown fields and key order
   survive; writes are `JSON.stringify(x, null, 2)`-identical, written
   directly as Node does (no temp rename, to keep the same semantics for
@@ -7708,8 +7708,8 @@ These stay in Node (writers, the model, or Electron):
 
 ### 2. GET /api/alma/vitals (group alma): Go
 
-getVitals reads `$HOME/.config/alma/fatigue.json` and
-`~/.config/alma/emotions/base.md` and computes fatigue from the local
+getVitals reads `$HOME/.config/almalearn/fatigue.json` and
+`~/.config/almalearn/emotions/base.md` and computes fatigue from the local
 hour. Go reproduces it for:
 - a missing or unreadable file, or one that is not JSON (the defaults);
 - an object whose `fatigue` and `lastMessageTime` are numbers, with
@@ -7861,7 +7861,7 @@ The bridge is `POST /__alma_go/agents/tasks` in `electron/go-b35-bridge.ts`
 them, or `found:false`). Records come back as JSON.stringify text, so Go
 sees a lone surrogate as an escape and defers on it. Go's client is
 `internal/nodebridge/agents.go`. `contract.sh` seeds
-`~/.config/alma/tasks/tasks.json` and JSONL logs before boot, because
+`~/.config/almalearn/tasks/tasks.json` and JSONL logs before boot, because
 taskManager loads them once at module init.
 
 B33/B34 leftovers:
@@ -8689,7 +8689,7 @@ Tests: `internal/usage/migrate_test.go`, contract `TestCtUsageMigrationB55`
 
 - `remotehosts/ssh.go` ports execOnHost, testConnection and browseDirectory
   (electron/remote/remoteHostService.ts): the same ssh flags and
-  ControlMaster socket dir (ALMA_USER_DATA_DIR or ~/.config/alma, ssh-cm),
+  ControlMaster socket dir (ALMA_USER_DATA_DIR or ~/.config/almalearn, ssh-cm),
   ALMA_SSH_BIN, the 255 = connection-failed rule with classifySshError, the
   15s/20s kill + `ssh -O exit` reset, the ENOENT message.
 - `POST /api/remote-hosts/:id/test`, `GET /api/remote-hosts/:id/browse`.
@@ -10042,7 +10042,7 @@ and TestVoiceSend, filtered, in all four modes.
 
 Feishu/Lark (internal/feishu). Go runs lark-cli itself, as Node's
 lark-cli-manager.ts and feishu-bot.ts do: cli.go finds the binary in the same
-order (resources/lark-cli, cwd/vendor, the managed ~/.config/alma/lark-cli/bin,
+order (resources/lark-cli, cwd/vendor, the managed ~/.config/almalearn/lark-cli/bin,
 PATH, the npm prefixes) and runs it with the same argv, timeouts and cwd;
 manager.go is the per-brand connect flow (config init --new, the app QR from
 its output, then auth login --no-wait / --device-code for the user scopes
@@ -10660,7 +10660,7 @@ handed back to /turn/tool.
   (memories group on, unless ALMA_NODE_MEMORY_RETRIEVAL=1) Node POSTs the
   message, thread, channel user and pre-resolved memory tool model to
   /__alma_go/memory-retrieval; Go checks incognito and the memory
-  settings, links the user's ids from ~/.config/alma/people, rewrites the
+  settings, links the user's ids from ~/.config/almalearn/people, rewrites the
   query, embeds, searches (the access counts move as in Node), formats
   the context and streams retrieving/ready progress. The local embedding
   model, unusual vectors and inputs Node would answer oddly come back as
@@ -10720,7 +10720,7 @@ handed back to /turn/tool.
   electron/turn-channel.ts). With ALMA_GO_TURN_CHANNEL_URL set (unless
   ALMA_NODE_TURN_CHANNEL=1) Node POSTs the turn's source to
   /__alma_go/turn/channel and gets the system and dynamic parts; Go reads
-  ~/.config/alma/groups (discord_*.log ids, README.md). No home and a
+  ~/.config/almalearn/groups (discord_*.log ids, README.md). No home and a
   file name that is not UTF-8 stay in Node. Pinned by
   testdata/channel-golden.json, fixtures included, on both sides.
 - turn/prepare, ninth piece: the turn's skills are picked in Go
@@ -12056,7 +12056,7 @@ daemon and keeps its own error text for:
   connection, no node/bun on the host);
 - a `~` path (the host's home), an absolute path with a trailing slash
   (posix.normalize keeps it, Go's Clean does not), a NUL byte;
-- a Read under ~/.config/alma (read.ts reads overflow/compaction archives
+- a Read under ~/.config/almalearn (read.ts reads overflow/compaction archives
   on this machine whatever the host);
 - a Glob path with U+FFFD (it may stand for a lone surrogate);
 - Grep exits other than 0 and 1 (96 missing path, 94 rg required, rg
@@ -13632,7 +13632,7 @@ Go's (B19).
 | group, every message | botId/botUsername, the directed flags | updateGroupMeta; media download (photo, document, video, voice, sticker); transcribeGroupVoice (whisper/sherpa); autoIndexStickerSet; addToGroupHistory; extractAndInjectLinkContent; debouncedEmotionAnalysis (LLM); maybePassiveReaction (LLM); ensureUserProfile, cacheUserAvatar, enrichUserProfile (profile files, getChatMember) | 2, 4, 5 |
 | group, not directed | ownerUsername, reply_to.from | onExternal `owner_reply` / `owner_mention`; queueForDetection → 1.5 s debounce → processDetectionQueue (LLM; skippedMessages, lastBotReplyTime, groupHistory) | 2, 3 |
 | directed / private | — | buildReplyContext, getForwardPrefix, downloadReplyPhoto | 5 |
-| voice / photo / album / video / document / sticker | mediaGroupBuffer (800 ms) | downloads to ~/.config/alma/{groups,chats}/media, appendToChatLog, onMessage | 5 |
+| voice / photo / album / video / document / sticker | mediaGroupBuffer (800 ms) | downloads to ~/.config/almalearn/{groups,chats}/media, appendToChatLog, onMessage | 5 |
 | text | botUsername | sender tag, @bot strip, onCommand or appendToChatLog + onMessage | 5 |
 
 **Why the rest is not moved yet, and what each next slice needs.**
@@ -13688,7 +13688,7 @@ Go's (B19).
 
 - **What moved.** The Go server owns TelegramBot's `groupHistory`,
   `lastBotReplyTime` and `ownerUsername`, and is the only writer of
-  `~/.config/alma/groups/state.json` (`internal/telegrambridge/ledger.go`):
+  `~/.config/almalearn/groups/state.json` (`internal/telegrambridge/ledger.go`):
   load with the 2 h TTL, at most 50 entries per chat, a save 2 s after the
   last change keeping the last 30 per chat, `MarshalIndent` with two spaces,
   JS Map insertion order and JS object key order (integer-like keys first),
@@ -13854,7 +13854,7 @@ Go's (B19).
 **Slice 5a: the private chat logs (done).**
 
 - **What moved.** appendToChatLog's writes
-  (`internal/telegrambridge/chatlog.go`): `~/.config/alma/chats/<chatId>_<date>.log`,
+  (`internal/telegrambridge/chatlog.go`): `~/.config/almalearn/chats/<chatId>_<date>.log`,
   the same line (`[HH:MM:SS]`, ` [msg:N]` for a truthy messageId,
   `[Alma]` for the bot, `[from (@username||unknown) [id:U]]` for a sender
   with a truthy userId, newlines as spaces) and the same file (the UTC date
@@ -13891,7 +13891,7 @@ Go's (B19).
 - **What moved.** handleUpdate's media branches for a private message or a
   group message aimed at the bot (`internal/telegrambridge/media.go`):
   getFile + the file download through providers.NetForward, Node's file
-  names under `~/.config/alma/chats/media/` (`alma-telegram-photo-<ms>-<msgid><ext>`,
+  names under `~/.config/almalearn/chats/media/` (`alma-telegram-photo-<ms>-<msgid><ext>`,
   `alma-telegram-video-<ms>.<ext>`, `alma-telegram-<ms>-<name>`,
   `alma-telegram-sticker-<ms>.<ext>`, `alma-telegram-reply-photo-<ms><ext>`),
   the turn text (caption, fwdPrefix, replyContext, the video System hint,
@@ -13927,7 +13927,7 @@ Go's (B19).
 - **What moved.** handleUpdate's group-history downloads
   (`internal/telegrambridge/groupmedia.go`): photo, document, video,
   voice/audio and sticker, in Node's order and with Node's names under
-  `~/.config/alma/groups/media/` (`<chat>_photo_<ms>.jpg`,
+  `~/.config/almalearn/groups/media/` (`<chat>_photo_<ms>.jpg`,
   `<chat>_doc_<ms>_<name|file_<ms>>`, `<chat>_video_<ms>.<ext>`,
   `<chat>_audio_<ms>.<ogg|mp3>`, `<chat>_sticker_<ms>.<ext>`), a failed
   download ignored as Node's catch does, and the sticker index. Node posts
@@ -14190,7 +14190,7 @@ left once the hub, broadcasts and the turn lifecycle are set aside:
 | indexInsertedMessage (index-messages 6, inject-added 43) | 49 | high: FTS tokenizing uses jieba for CJK, time clues use the tool model plus src/lib's date grammar, gallery sync lives in the lifecycle turns package | waits for the lifecycle work; jieba and time clues stay in Node until ported |
 | voice transcription | 0 | — | — |
 
-GET /api/hooks: Go reads `~/.config/alma/hooks.json` the way
+GET /api/hooks: Go reads `~/.config/almalearn/hooks.json` the way
 hooksManager.loadConfig does (no file → `{ hooks: {} }`; a falsy `hooks`
 becomes `{}` in place) and answers `{ config, configPath }`. The file is
 what hooksManager holds: it loaded it, reloads it 300 ms after a change,
@@ -17614,7 +17614,7 @@ Steps:
         metadata keys, systemPrompt = the composed head,
         fixedOverheadTokens = estimateTokensFromText(head) + the tool
         estimate, the window, `threshold || 80`, `keepRecentMessages ||
-        4`), the archive (~/.config/alma/compaction-archive under the
+        4`), the archive (~/.config/almalearn/compaction-archive under the
         child's HOME, ALMA_COMPACTION_ARCHIVE != '0') and the model
         string (now sent in the history section as `model`). Borrowed
         from Node's wire: toolDefinitionTokens (an estimate over the AI
@@ -19811,7 +19811,7 @@ message-bridge.ts):
   (osName from GOOS; gossip id = telegram ownerId || allowedUserIds[0] ||
   'OWNER_ID', allowedUserIds JSON.parse'd as initializeTelegramBot does),
   the owner hint from USER.md front matter, the sender profile
-  (`~/.config/alma/people/*.md`: telegram_id by content, then by name; under
+  (`~/.config/almalearn/people/*.md`: telegram_id by content, then by name; under
   500 UTF-16 units), the user text with the image-path note and the image
   data-URL parts. Node still builds it for a group (title, members, rules,
   group history), a text with a link (networkFetch), a voice message with a
@@ -19909,7 +19909,7 @@ drift through origin/main 5c201bd84). `internal/telegrambridge/brainops.go`,
 to Node (the contract test counts `[GoBridge] … op=bridge:` per turn).
 
 - **Signals** (kill switch `ALMA_NODE_TG_SIGNALS=1`):
-  - fatigue: fatigueService.recordMessage on `~/.config/alma/fatigue.json`
+  - fatigue: fatigueService.recordMessage on `~/.config/almalearn/fatigue.json`
     (recovery 0.8/min, morning/daytime auto-wake after 2 h with its stdout
     line, +1.5 capped at 100, messageCount, manualWake reset; 2-space
     JSON). Anything Go cannot read exactly as JSON.parse would (a read
@@ -20935,7 +20935,7 @@ bot no longer keeps a lazy Node (G19) up.
     other Node path.
 - **G21c-4: the two checks G21c lacked.**
   - A voice reply that really sends voice: Node's textToSpeech returns
-    `~/.config/alma/tts/ct-voice.wav` when `ALMA_TEST_AUTH_BASE` is set (the
+    `~/.config/almalearn/tts/ct-voice.wav` when `ALMA_TEST_AUTH_BASE` is set (the
     contract suite only; the sandbox home). TestCtDiscordG21cMedia's VOICE
     step now wants 2 sends: the text, then the multipart `alma-voice.ogg`.
     The golden was re-recorded from Node (one line more) and matches in go,
@@ -20967,7 +20967,7 @@ shared code is in `internal/chanops`.
     `update-thread` (title / workspaceId). Kill switches
     `ALMA_NODE_DC_THREADS`, `ALMA_NODE_FS_THREADS`.
   - log: `chat-log` and `inbound` (appendChatLog into
-    `~/.config/alma/groups/<discord|feishu>_<chat>_<UTC day>.log`; Discord's
+    `~/.config/almalearn/groups/<discord|feishu>_<chat>_<UTC day>.log`; Discord's
     bot tag `[<from> (BOT)]`, Feishu's `[Alma]` and `feishu_` also for
     Lark). Kill switches
     `ALMA_NODE_DC_LOG`, `ALMA_NODE_FS_LOG`.
@@ -21001,7 +21001,7 @@ shared code is in `internal/chanops`.
 - **Done (G20b(a), Feishu/Lark, 01c40829d, Node f85ac5f67):** a Feishu or
   Lark turn makes 0 bridge calls in go mode (was 4).
   - Group ledger (`feishubridge/ledger.go`): Go owns groupHistory,
-    lastBotReplyTime and `~/.config/alma/groups/<brand>-state.json` (2 h /
+    lastBotReplyTime and `~/.config/almalearn/groups/<brand>-state.json` (2 h /
     50 lines, saved 2 s after the last change with each chat's last 30,
     flushed on Close). FeishuBot keeps no copy: its add / reply / view go
     through `{op:'ledger'}`, chained, and the brain's forward waits on
@@ -21027,7 +21027,7 @@ shared code is in `internal/chanops`.
 - **Done (G20c, Discord, Node 0e0b4508d):** a Discord DM, guild or link
   turn and a /new make 0 bridge calls in go mode (were 3 and 1).
   - Group ledger (`discordbridge/ledger.go`): Go owns groupHistory,
-    lastBotReplyTime and `~/.config/alma/groups/discord-state.json`, like
+    lastBotReplyTime and `~/.config/almalearn/groups/discord-state.json`, like
     Feishu's. DiscordBot's add / reply / forget / view go through
     `{op:'ledger'}`, chained; the brain's forward waits on `ledgerFence()`;
     getRecentGroupMessages / getGroupChatStatus are async. Kill switch
@@ -22047,7 +22047,7 @@ telegrambridge/group.go is handleUpdate's group branch:
 - The bot joining a group: the metadata, the System line in the history,
   and the greeting turn.
 - The owner write to the ledger and the ignore list
-  (~/.config/alma/ignore.json, with its `until`).
+  (~/.config/almalearn/ignore.json, with its `until`).
 - Mentions, replies to the bot, the name, and our commands (another bot's
   `/cmd@Other` and unknown commands are not ours).
 - The metadata and, once a session per group, the admins' profiles
@@ -22055,7 +22055,7 @@ telegrambridge/group.go is handleUpdate's group branch:
 - The media for the history (groupmedia.go), the history add, link
   summaries (fetched once in 10 minutes, summarized by the tool model,
   else title and first words), emotion, passive reactions.
-- Member profiles in ~/.config/alma/people: the file, the avatar once a
+- Member profiles in ~/.config/almalearn/people: the file, the avatar once a
   day, the getChatMember status.
 - Not for the bot: owner_reply / owner_mention for the owner, then the
   detection queue with the media hints. A directed batch is taken by
@@ -22367,7 +22367,7 @@ starts Node).
 
 ## G52: hooks.json's app.ready rules run without Node
 
-A launch with an app.ready rule in ~/.config/alma/hooks.json started Node
+A launch with an app.ready rule in ~/.config/almalearn/hooks.json started Node
 at boot ("hooks.json app.ready"): only hooksManager's handlers, fired by
 server.ts's pluginHooks.trigger('app.ready') once plugins are activated,
 ran the rule's commands. Go now runs them once per launch
@@ -26520,7 +26520,7 @@ An enabled raft.build agent (settings.raft: enabled + credential) used to
 start Node at boot and keep it up (initializeRaftBot). Go now owns it
 (internal/raftbridge, a port of electron/channels/raft-bridge.ts and
 raft-status.ts): the Raft agent-API client and its state file
-(~/.config/alma/raft-state-<hash>.json, the same schema), the wake-hint
+(~/.config/almalearn/raft-state-<hash>.json, the same schema), the wake-hint
 stream that cuts the inbox's idle sleep short, the inbox check with its
 cursor ack, the channel_mappings row (platform raft) and thread, the turn
 sent on Go's /ws/threads hub as an ephemeral-context send (or a steer
@@ -26838,7 +26838,7 @@ and PATH with quotes defer. Kill switch: ALMA_NODE_WIN_GH=1.
 mood.Load (each turn's parent, emotion and fatigue prompts) and GET
 /api/alma/vitals deferred on every Windows call, so every idle turn there
 fell to Node. They are Go's there now (vitals/homes.go): Node reads two
-homes, os.homedir() for ~/.config/alma/emotions (USERPROFILE, libuv's
+homes, os.homedir() for ~/.config/almalearn/emotions (USERPROFILE, libuv's
 order on Windows) and fatigueService's HOME || USERPROFILE for
 fatigue.json; on Unix both are HOME. A home that is not a drive or UNC
 path, one long enough for Go's \\?\ paths, and a chat's context file of

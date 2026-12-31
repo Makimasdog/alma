@@ -1,7 +1,7 @@
 package app
 
 // A guard for the artifacts dock's handlers. A herdr chat has no Alma
-// thread (a.current is ""), so a handler that answers "no Alma thread" with
+// thread (a.current is ""), so a handler that answers "no AlmaLearn thread" with
 // a bare return makes its control do nothing in a herdr chat: the bug
 // family where the dock drew every control and half of them were dead.
 // Such a return must say why (a toast, a disabled state) or route the
@@ -53,7 +53,7 @@ func TestDockNoSilentAlmaThreadReturn(t *testing.T) {
 	}
 	sort.Strings(bad)
 	for _, b := range bad {
-		t.Errorf("%s: a bare return when there is no Alma thread (a.current == \"\"): a herdr chat gets a dead control. Route the herdr chat first (artConv), show why (showError / artUnsupported), or mark the explicit degradation with a \"dock:\" comment", b)
+		t.Errorf("%s: a bare return when there is no AlmaLearn thread (a.current == \"\"): a herdr chat gets a dead control. Route the herdr chat first (artConv), show why (showError / artUnsupported), or mark the explicit degradation with a \"dock:\" comment", b)
 	}
 }
 

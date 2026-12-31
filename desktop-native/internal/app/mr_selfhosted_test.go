@@ -42,7 +42,7 @@ func TestSelfHostedRelayPage(t *testing.T) {
 	t.Cleanup(func() { sAdvOpen["mobileRelay"] = was })
 	st := pageState[mobileRelayState](&sh.a.sw, "mobileRelay")
 	sh.until(t, "the page", func() bool { return sh.tt.HasText("Check connection") })
-	for _, gone := range []string{"Alma account", "Sign in again", "Sign out"} {
+	for _, gone := range []string{"AlmaLearn account", "Sign in again", "Sign out"} {
 		if sh.tt.HasText(gone) {
 			t.Errorf("%q on a self-hosted relay's page", gone)
 		}
@@ -85,7 +85,7 @@ func TestOfficialRelayProbeShowsOnlyFailures(t *testing.T) {
 	pageState[mobileRelayState](&sh.a.sw, "mobileRelay").probe = &r
 	sh.until(t, "the probe", func() bool { return sh.tt.HasText("TURN (remote screen)") })
 	if sh.tt.HasText("Phone notifications") {
-		t.Error("a working push has a row on the Alma relay")
+		t.Error("a working push has a row on the AlmaLearn relay")
 	}
 }
 
@@ -107,8 +107,8 @@ func TestSelfHostedRelayTurnsOnWithoutKey(t *testing.T) {
 		return true
 	})
 	sh.until(t, "Enable", func() bool { return sh.tt.HasText("Enable") })
-	if sh.tt.HasText("Alma account") || sh.tt.HasText("Sign in with Google") {
-		t.Errorf("an Alma account on a self-hosted relay's page: %q", sh.tt.Texts())
+	if sh.tt.HasText("AlmaLearn account") || sh.tt.HasText("Sign in with Google") {
+		t.Errorf("an AlmaLearn account on a self-hosted relay's page: %q", sh.tt.Texts())
 	}
 	sh.click(t, "Enable")
 	sh.frames(20)

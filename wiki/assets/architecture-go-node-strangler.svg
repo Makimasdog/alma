@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="231.00mm" height="151.80mm" viewBox="0 0 840 552" style="max-width:100%;height:auto">
+<title>Go 前端与 Node 子进程协作架构</title>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3D4A5C"/></marker>
+<marker id="arrowRev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3D4A5C"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#B42318"/></marker>
+<marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#2456C4"/></marker>
+</defs>
+<rect x="0" y="0" width="840" height="552" fill="#FFFFFF"/>
+<g id="t:title"><text x="420" y="25" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#1B2430">Go 前置服务器与 Node 子进程（Strangler）协作架构</text></g>
+<g id="n:client">
+<rect x="30" y="80" width="180" height="76" rx="5" fill="#FFFFFF" stroke="#6C7A89" stroke-width="1.3"/>
+<text x="120.0" y="107.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#1B2430">客户端请求</text>
+<text x="120.0" y="122.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" text-anchor="middle" fill="#1B2430">桌面 MyGo · WASM · 手机</text>
+<text x="120.0" y="136.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" text-anchor="middle" fill="#1B2430">HTTP REST / WebSocket</text>
+</g>
+<g id="c:goserver">
+<rect x="255" y="45" width="560" height="310" rx="6" fill="#FFFFFF" stroke="#2456C4" stroke-width="1.8"/>
+<text x="267" y="64" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">Go 进程：cmd/alma-server（监听公开端口 23001）</text>
+</g>
+<g id="n:router">
+<rect x="275" y="82" width="250" height="76" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="400.0" y="109.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#1B2430">router.Registry</text>
+<text x="400.0" y="124.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" text-anchor="middle" fill="#1B2430">按 Express 语义匹配路由与 WS</text>
+<text x="400.0" y="138.7" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" text-anchor="middle" fill="#1B2430">ALMA_GO_ROUTES 组级开关</text>
+</g>
+<g id="n:impl">
+<rect x="565" y="82" width="230" height="76" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="680.0" y="109.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.3" font-weight="normal" text-anchor="middle" fill="#1B2430">已移植 Go 路由组 (220+ 包)</text>
+<text x="680.0" y="124.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">threads / turns / skills / herdr</text>
+<text x="680.0" y="138.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">board / legion / cron / bot 脑</text>
+</g>
+<g id="n:lazy">
+<rect x="275" y="192" width="250" height="82" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="400.0" y="215.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.3" font-weight="normal" text-anchor="middle" fill="#1B2430">Lazy Node 懒启动控制</text>
+<text x="400.0" y="229.9" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">internal/server/lazy.go</text>
+<text x="400.0" y="244.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">触发需求时 nodechild.Demand</text>
+<text x="400.0" y="258.9" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">Node 空闲时也可直接跑 Go 回合</text>
+</g>
+<g id="n:proxy">
+<rect x="565" y="192" width="230" height="82" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="680.0" y="215.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.3" font-weight="normal" text-anchor="middle" fill="#1B2430">反向代理 internal/proxy</text>
+<text x="680.0" y="229.9" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">httputil.ReverseProxy</text>
+<text x="680.0" y="244.4" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">FlushInterval=-1 即时刷新流</text>
+<text x="680.0" y="258.9" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">WS Upgrade 直接拼接</text>
+</g>
+<g id="t:nodechild-note"><text x="275" y="304" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1B2430">nodechild 看护：stdin 管道看门狗</text></g>
+<g id="t:nodechild-note2"><text x="275" y="324" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1B2430">Pdeathsig · 崩溃指数退避重启</text></g>
+<g id="t:nodechild-note3"><text x="275" y="344" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#1B2430">就绪探针 /api/health · 退出码重拉</text></g>
+<g id="c:nodebox">
+<rect x="255" y="390" width="560" height="106" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+<text x="267" y="409" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">Node 子进程 bin/server.mjs（私有回环端口）</text>
+</g>
+<g id="n:n_plugins">
+<rect x="275" y="426" width="235" height="56" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="392.5" y="450.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#1B2430">插件宿主 · ACP · 内部桥</text>
+<text x="392.5" y="465.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">/__alma_go/* 约 85 处回调端点</text>
+</g>
+<g id="n:n_routes">
+<rect x="555" y="426" width="240" height="56" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="675.0" y="450.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.0" font-weight="normal" text-anchor="middle" fill="#1B2430">未移植路由 / ErrDefer</text>
+<text x="675.0" y="465.2" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">继续由 Node 原版逻辑处理</text>
+</g>
+<g id="e:cli-go"><polyline points="210.0,120.0 275.0,120.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="b:1"><circle cx="242" cy="108" r="9.5" fill="#2456C4"/><text x="242" y="111.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1</text></g>
+<g id="e:r-impl"><polyline points="525.0,120.0 565.0,120.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="b:2"><circle cx="545" cy="108" r="9.5" fill="#2456C4"/><text x="545" y="111.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2</text></g>
+<g id="e:r-proxy"><polyline points="475.0,158.0 475.0,174.0 680.0,174.0 680.0,192.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="b:3"><circle cx="483" cy="171" r="9.5" fill="#2456C4"/><text x="483" y="174.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3</text></g>
+<g id="e:lazy-proxy"><polyline points="525.0,222.0 565.0,222.0" fill="none" stroke="#4B596B" stroke-width="1.4" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="e:proxy-node"><polyline points="675.0,274.0 675.0,426.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="b:4"><circle cx="675" cy="388" r="9.5" fill="#2456C4"/><text x="675" y="391.8" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">4</text></g>
+<g id="t:proxy-lbl"><text x="575" y="384" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" text-anchor="middle" fill="#1B2430">反代转发（未命中 / ErrDefer）</text></g>
+<g id="e:bridge-up"><polyline points="340.0,426.0 340.0,355.0" fill="none" stroke="#4B596B" stroke-width="1.4" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="t:br-lbl"><text x="420" y="372" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" text-anchor="middle" fill="#1B2430">桥回调 / 广播合并</text></g>
+<g id="t:legend-title"><text x="20" y="530" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#1B2430">图例：</text></g>
+<line x1="68" y1="526" x2="96" y2="526" stroke="#2456C4" stroke-width="2.4" marker-end="url(#arrow)"/>
+<g id="t:leg-102"><text x="102" y="529.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">主请求路径</text></g>
+<line x1="173.0" y1="526" x2="201.0" y2="526" stroke="#3D4A5C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g id="t:leg-207.0"><text x="207.0" y="529.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">内部路由转发</text></g>
+<line x1="287.8" y1="526" x2="315.8" y2="526" stroke="#3D4A5C" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<g id="t:leg-321.8"><text x="321.8" y="529.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">回调 / 状态通知</text></g>
+<rect x="414.164" y="518" width="22" height="13" rx="2" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.3"/>
+<g id="t:leg-442.164"><text x="442.164" y="529.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">Go 核心模块</text></g>
+<g id="t:foot"><text x="20" y="548" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="start" fill="#1B2430">安全：Go 与 Node 每次启动共享随机 ALMA_GO_BRIDGE_SECRET（请求头 X-Alma-Go-Secret）；外部访问 /__alma_go/* 返回 404，反代前剥除该头。</text></g>
+</svg>

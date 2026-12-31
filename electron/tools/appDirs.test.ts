@@ -5,7 +5,7 @@ import { almaConfigDir, chromeExtensionDir, computerUseSocketDir } from './appDi
 // alma-releases#122: Linux must not get ~/Library/Application Support/Alma or
 // a fresh ~/alma in $HOME.
 const home = '/home/u';
-const userData = () => '/home/u/.config/alma';
+const userData = () => '/home/u/.config/almalearn';
 const none = () => false;
 
 describe('computerUseSocketDir', () => {
@@ -15,20 +15,20 @@ describe('computerUseSocketDir', () => {
 
     it('uses the data dir on Linux, not a Library folder', () => {
         const dir = computerUseSocketDir('linux', home, userData);
-        expect(dir).toBe('/home/u/.config/alma');
+        expect(dir).toBe('/home/u/.config/almalearn');
         expect(dir).not.toContain('Library');
     });
 });
 
 describe('almaConfigDir', () => {
     it('follows XDG_CONFIG_HOME on Linux', () => {
-        expect(almaConfigDir('linux', home, {})).toBe(path.join(home, '.config', 'alma'));
+        expect(almaConfigDir('linux', home, {})).toBe(path.join(home, '.config', 'almalearn'));
         expect(almaConfigDir('linux', home, { XDG_CONFIG_HOME: '/x' })).toBe(path.join('/x', 'alma'));
     });
 
     it('honors ALMA_DATA_DIR and the other platforms', () => {
         expect(almaConfigDir('linux', home, { ALMA_DATA_DIR: '/d' })).toBe('/d');
-        expect(almaConfigDir('darwin', '/Users/u', {})).toBe(path.join('/Users/u', 'Library', 'Application Support', 'alma'));
+        expect(almaConfigDir('darwin', '/Users/u', {})).toBe(path.join('/Users/u', 'Library', 'Application Support', 'almalearn'));
         expect(almaConfigDir('win32', 'C:/u', { APPDATA: 'C:/ad' })).toBe(path.join('C:/ad', 'alma'));
     });
 });
@@ -40,7 +40,7 @@ describe('chromeExtensionDir', () => {
     });
 
     it('puts a new copy in the data dir on Linux', () => {
-        expect(chromeExtensionDir('linux', home, userData, none)).toBe(path.join('/home/u/.config/alma', 'chrome-extension'));
+        expect(chromeExtensionDir('linux', home, userData, none)).toBe(path.join('/home/u/.config/almalearn', 'chrome-extension'));
     });
 
     it('keeps using an existing ~/alma copy on Linux, which Chrome has loaded', () => {

@@ -17,7 +17,7 @@ import (
 
 // TestE2EPersonalName: the personal agent's main conversation, titled
 // "个人助手" by its first turn, is Alma's card in the sidebar and goes by
-// "Alma" in the title bar (sidebar hidden) and the window title, against
+// "AlmaLearn" in the title bar (sidebar hidden) and the window title, against
 // the real server.
 func TestE2EPersonalName(t *testing.T) {
 	base := os.Getenv("ALMA_E2E_URL")
@@ -57,16 +57,16 @@ func TestE2EPersonalName(t *testing.T) {
 	}
 	settle()
 	shot(t, tt, "persname-sidebar")
-	if tt.HasText("个人助手") || !tt.HasText("Alma") {
+	if tt.HasText("个人助手") || !tt.HasText("AlmaLearn") {
 		t.Fatalf("sidebar shown: texts %q", strings.Join(tt.Texts(), " | "))
 	}
 	a.sidebarShown = false
 	settle()
 	shot(t, tt, "persname-hidden")
-	if tt.HasText("个人助手") || !tt.HasText("Alma") {
+	if tt.HasText("个人助手") || !tt.HasText("AlmaLearn") {
 		t.Fatalf("sidebar hidden: texts %q", strings.Join(tt.Texts(), " | "))
 	}
-	if got := a.ux22WindowTitle(); got != "Alma" {
+	if got := a.ux22WindowTitle(); got != "AlmaLearn" {
 		t.Fatalf("window title %q", got)
 	}
 }

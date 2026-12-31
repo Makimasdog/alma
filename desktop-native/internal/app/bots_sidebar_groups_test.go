@@ -57,9 +57,9 @@ func TestSidebarBotsAndRoomsFoldApart(t *testing.T) {
 		for i := 0; i < 3; i++ {
 			tt.Frame()
 		}
-		card, ok := tt.Find("Alma")
+		card, ok := tt.Find("AlmaLearn")
 		if !ok {
-			t.Fatalf("mode %q: no Alma card", mode)
+			t.Fatalf("mode %q: no AlmaLearn card", mode)
 		}
 		bot, ok := tt.Find("Writer bot")
 		if !ok {
@@ -70,7 +70,7 @@ func TestSidebarBotsAndRoomsFoldApart(t *testing.T) {
 			t.Fatalf("mode %q: no room row", mode)
 		}
 		if bot.Y <= card.Y || room.Y <= bot.Y {
-			t.Fatalf("mode %q: want Alma (y %.1f), then bots (y %.1f), then rooms (y %.1f)", mode, card.Y, bot.Y, room.Y)
+			t.Fatalf("mode %q: want AlmaLearn (y %.1f), then bots (y %.1f), then rooms (y %.1f)", mode, card.Y, bot.Y, room.Y)
 		}
 		hdr, ok := tt.Find("Bots")
 		if !ok {
@@ -80,7 +80,7 @@ func TestSidebarBotsAndRoomsFoldApart(t *testing.T) {
 			t.Fatalf("mode %q: no Rooms header", mode)
 		}
 		if tt.HasText("Main bot") {
-			t.Fatalf("mode %q: Alma is listed among the bots under her own card", mode)
+			t.Fatalf("mode %q: AlmaLearn is listed among the bots under her own card", mode)
 		}
 		tt.ClickAt(hdr.X+hdr.W/2, hdr.Y+hdr.H/2)
 		tt.Frame()
@@ -160,10 +160,10 @@ func TestSidebarAlmaIsListedOnce(t *testing.T) {
 				t.Fatalf("mode %q card %v: no Bots header", mode, card)
 			}
 			if card && a.botDefault() == nil {
-				t.Fatalf("mode %q: Alma's bot is gone from the card's menu", mode)
+				t.Fatalf("mode %q: AlmaLearn's bot is gone from the card's menu", mode)
 			}
 			if tt.HasText("Main bot") == card {
-				t.Fatalf("mode %q: Alma's row drawn = %v with her card %v", mode, !card, card)
+				t.Fatalf("mode %q: AlmaLearn's row drawn = %v with her card %v", mode, !card, card)
 			}
 			if !card {
 				srv.Close()
@@ -216,7 +216,7 @@ func TestSidebarBotsShots(t *testing.T) {
 			a.settingsTree = map[string]any{"general": map[string]any{"theme": "dark"}, "ui": map[string]any{sbBotsUIKey: map[string]any{"bots": !folded}}}
 			a.themeSetting = "dark"
 			a.bots.loaded = true
-			a.bots.bots = []api.BotProfile{{ID: "b0", Name: "Alma", IsDefault: true, Enabled: true}}
+			a.bots.bots = []api.BotProfile{{ID: "b0", Name: "AlmaLearn", IsDefault: true, Enabled: true}}
 			for _, n := range []string{"写作", "翻译", "代码审查", "日程", "研究", "设计", "运维", "财务"} {
 				a.bots.bots = append(a.bots.bots, api.BotProfile{ID: n, Name: n, Enabled: true})
 			}

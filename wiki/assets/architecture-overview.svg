@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="242.00mm" height="202.95mm" viewBox="0 0 880 738" style="max-width:100%;height:auto">
+<title>Alma 系统全景架构</title>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3D4A5C"/></marker>
+<marker id="arrowRev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#3D4A5C"/></marker>
+<marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#B42318"/></marker>
+<marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#2456C4"/></marker>
+</defs>
+<rect x="0" y="0" width="880" height="738" fill="#FFFFFF"/>
+<g id="t:title"><text x="440" y="26" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B2430">Alma 系统全景架构</text></g>
+<g id="c:clients">
+<rect x="92" y="44" width="572" height="108" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+<text x="104" y="63" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">客户端层（MyGo）</text>
+</g>
+<g id="n:desktop">
+<rect x="108" y="80" width="166" height="60" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="191.0" y="99.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">桌面原生应用</text>
+<text x="191.0" y="114.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">desktop-native/ · Go+MyGo</text>
+<text x="191.0" y="128.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">GPU 自绘 · 拉起 sidecar</text>
+</g>
+<g id="n:webui">
+<rect x="292" y="80" width="166" height="60" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="375.0" y="99.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">浏览器 Web UI</text>
+<text x="375.0" y="114.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">同一 Go 程序编为 wasm</text>
+<text x="375.0" y="128.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">同源访问后端 API/WS</text>
+</g>
+<g id="n:tui">
+<rect x="476" y="80" width="172" height="60" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="562.0" y="99.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">终端 TUI / CLI</text>
+<text x="562.0" y="114.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">bin/tui · bin/alma</text>
+<text x="562.0" y="128.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">Skill-first 命令行入口</text>
+</g>
+<polyline points="191,140 191,167 562,167 562,140" fill="none" stroke="#2456C4" stroke-width="2.0"/>
+<line x1="375" y1="140" x2="375" y2="167" stroke="#2456C4" stroke-width="2.0"/>
+<g id="e:b1-g1"><polyline points="233.0,167.0 233.0,224.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="e:b1-g2"><polyline points="514.0,167.0 514.0,224.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="t:http-note"><text x="368" y="163" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.2" font-weight="normal" text-anchor="middle" fill="#1B2430">HTTP REST + WebSocket</text></g>
+<g id="c:gofront">
+<rect x="92" y="186" width="572" height="130" rx="6" fill="#FFFFFF" stroke="#2456C4" stroke-width="1.8"/>
+<text x="104" y="205" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">Go 服务端（端口 23001）</text>
+</g>
+<g id="n:gorouter">
+<rect x="108" y="224" width="250" height="74" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="233.0" y="250.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">router.Registry 与 Go 业务包</text>
+<text x="233.0" y="265.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">220+ internal 包：threads · turns</text>
+<text x="233.0" y="279.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">skills · memories · herdr · board 等</text>
+</g>
+<g id="n:goproxy">
+<rect x="380" y="224" width="268" height="74" rx="5" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.9"/>
+<text x="514.0" y="250.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">反向代理与 Lazy Node</text>
+<text x="514.0" y="265.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">internal/proxy：ErrDefer 转 Node</text>
+<text x="514.0" y="279.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">Node 空闲时 Go 独立跑流式回合</text>
+</g>
+<g id="e:g-int"><polyline points="358.0,261.0 380.0,261.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="n:relay">
+<rect x="706" y="186" width="150" height="68" rx="5" fill="#FFFFFF" stroke="#6C7A89" stroke-width="1.3"/>
+<text x="781.0" y="209.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">Alma Relay</text>
+<text x="781.0" y="224.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">Cloudflare Worker</text>
+<text x="781.0" y="238.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">只转发密文</text>
+</g>
+<g id="n:phones">
+<rect x="706" y="56" width="150" height="78" rx="5" fill="#FFFFFF" stroke="#6C7A89" stroke-width="1.3"/>
+<text x="781.0" y="84.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">iPhone / Android</text>
+<text x="781.0" y="99.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">SwiftUI · Compose</text>
+<text x="781.0" y="113.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">E2E 加密薄客户端</text>
+</g>
+<g id="e:p-r"><polyline points="781.0,134.0 781.0,186.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" marker-start="url(#arrow)"/></g>
+<g id="e:r-go"><polyline points="706.0,240.0 648.0,240.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)" marker-start="url(#arrowAccent)"/></g>
+<g id="t:tun-lbl"><text x="677" y="230" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">隧道</text></g>
+<line x1="233" y1="298" x2="233" y2="338" stroke="#2456C4" stroke-width="2.0"/>
+<line x1="514" y1="298" x2="514" y2="338" stroke="#2456C4" stroke-width="2.0"/>
+<line x1="233" y1="338" x2="514" y2="338" stroke="#2456C4" stroke-width="2.0"/>
+<g id="e:bus-sql"><polyline points="233.0,338.0 233.0,404.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="e:bus-node"><polyline points="514.0,338.0 514.0,404.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)"/></g>
+<g id="t:defer-note"><text x="373" y="331" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">未命中 / ErrDefer 转发（HTTP 流 + WS）</text></g>
+<g id="t:cb-note"><text x="373" y="352" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="8.8" font-weight="normal" text-anchor="middle" fill="#1B2430">双向 /__alma_go/* 桥同步状态与广播</text></g>
+<g id="c:nodeback">
+<rect x="92" y="360" width="572" height="136" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+<text x="104" y="379" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">Node 与数据层</text>
+</g>
+<g id="n:sqlite">
+<rect x="108" y="404" width="232" height="76" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="224.0" y="431.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">SQLite（WAL）</text>
+<text x="224.0" y="446.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">chat_threads.db</text>
+<text x="224.0" y="460.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">Go 与 Node 共享同一库</text>
+</g>
+<g id="n:nodehost">
+<rect x="380" y="404" width="268" height="76" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="514.0" y="431.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">Node 后端子进程</text>
+<text x="514.0" y="446.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">私有回环端口 ALMA_LISTEN_PORT</text>
+<text x="514.0" y="460.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">插件宿主 · ACP 会话 · 本地 ML</text>
+</g>
+<g id="e:db-node"><polyline points="340.0,442.0 380.0,442.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" marker-start="url(#arrow)"/></g>
+<g id="n:llm">
+<rect x="706" y="404" width="150" height="76" rx="5" fill="#FFFFFF" stroke="#6C7A89" stroke-width="1.3"/>
+<text x="781.0" y="431.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">LLM 模型提供商</text>
+<text x="781.0" y="446.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">OpenAI · Anthropic</text>
+<text x="781.0" y="460.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">Google · 兼容接口</text>
+</g>
+<g id="e:node-llm"><polyline points="648.0,442.0 706.0,442.0" fill="none" stroke="#2456C4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowAccent)" marker-start="url(#arrowAccent)"/></g>
+<g id="t:api-lbl"><text x="677" y="432" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">API</text></g>
+<g id="c:runtimes">
+<rect x="92" y="536" width="572" height="128" rx="6" fill="#FFFFFF" stroke="#8C99A6" stroke-width="1.3"/>
+<text x="104" y="555" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#1B2430">本地运行时与扩展</text>
+</g>
+<g id="n:herdr">
+<rect x="108" y="576" width="250" height="72" rx="5" fill="#FFFFFF" stroke="#6C7A89" stroke-width="1.3"/>
+<text x="233.0" y="601.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">herdr / Herdr Core</text>
+<text x="233.0" y="616.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">外部编码 Agent 守护进程</text>
+<text x="233.0" y="630.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">Claude Code · Codex · pi · agy</text>
+</g>
+<g id="n:exts">
+<rect x="380" y="576" width="268" height="72" rx="5" fill="#F1F4F8" stroke="#7E8FA1" stroke-width="1.3"/>
+<text x="514.0" y="601.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10.2" font-weight="normal" text-anchor="middle" fill="#1B2430">Skills · MCP · 浏览器扩展</text>
+<text x="514.0" y="616.1" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">SKILL.md + alma CLI · MCP servers</text>
+<text x="514.0" y="630.6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">Chrome 扩展 WebSocket 中继</text>
+</g>
+<g id="e:tier3-herdr"><polyline points="290.0,480.0 290.0,576.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="t:hr-lbl"><text x="290" y="521" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">socket / 终端代理</text></g>
+<g id="e:node-skills"><polyline points="510.0,480.0 510.0,576.0" fill="none" stroke="#3D4A5C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/></g>
+<g id="t:skill-lbl"><text x="510" y="521" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.0" font-weight="normal" text-anchor="middle" fill="#1B2430">Bash 调 CLI / MCP</text></g>
+<g id="t:legend-title"><text x="20" y="702" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#1B2430">图例：</text></g>
+<line x1="68" y1="698" x2="96" y2="698" stroke="#2456C4" stroke-width="2.4" marker-end="url(#arrow)"/>
+<g id="t:leg-102"><text x="102" y="701.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">主请求 / 流式路径</text></g>
+<line x1="204.164" y1="698" x2="232.164" y2="698" stroke="#3D4A5C" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g id="t:leg-238.164"><text x="238.164" y="701.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">数据与控制连接</text></g>
+<rect x="328.764" y="690" width="22" height="13" rx="2" fill="#E9F0FE" stroke="#2456C4" stroke-width="1.3"/>
+<g id="t:leg-356.764"><text x="356.764" y="701.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">Go 核心层</text></g>
+<rect x="423.25600000000003" y="690" width="22" height="13" rx="2" fill="#FFFFFF" stroke="#6C7A89" stroke-width="1.3"/>
+<g id="t:leg-451.25600000000003"><text x="451.25600000000003" y="701.5" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.8" font-weight="normal" text-anchor="start" fill="#1B2430">外部系统</text></g>
+<g id="t:cap"><text x="20" y="730" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.4" font-weight="normal" text-anchor="start" fill="#1B2430">注：浏览器 Web UI 与后端同源访问 /api 与 /ws；手机同网优先局域网直连（默认首选端口 23019），跨公网经 Alma Relay 走 E2E 加密隧道。</text></g>
+<g id="t:cap2"><text x="20" y="750" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="9.4" font-weight="normal" text-anchor="start" fill="#1B2430">内部 Go↔Node 状态同步通过回环 /__alma_go/* 接口（带 X-Alma-Go-Secret）完成；SQLite 采用 WAL 模式支持双进程按事务纪律共享。</text></g>
+</svg>

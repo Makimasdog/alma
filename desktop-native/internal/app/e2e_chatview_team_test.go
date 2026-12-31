@@ -57,7 +57,7 @@ func TestE2EChatviewTeam(t *testing.T) {
 	cvLocalPath = func() string { return local }
 	defer func() { cvLocalPath = oldLocal }()
 	// m2: seed as the reference's common.mjs: a provider and a default model
-	// (so the composer's "Ask Alma" starts off, as for a member with a model).
+	// (so the composer's "Ask AlmaLearn" starts off, as for a member with a model).
 	req("POST", "/api/providers", map[string]any{"id": "fake", "name": "Fake", "type": "custom", "apiKey": "x",
 		"baseURL": "http://127.0.0.1:9/v1", "enabled": true, "models": []string{"fake-1"}, "apiFormat": "openai-chat"})
 	req("PUT", "/api/settings", map[string]any{"chat": map[string]any{"defaultModel": "fake:fake-1"},
@@ -153,7 +153,7 @@ func TestE2EChatviewTeam(t *testing.T) {
 			post("Shipping the release notes after lunch.\nPing me if anything is missing.")
 			req("POST", "/api/threads/"+general+"/inject-test-message", map[string]any{"role": "assistant",
 				"parts": []any{map[string]any{"type": "text", "text": "Here is a **summary** of the week:\n\n- Deploy is green\n- Release notes after lunch"}}})
-			post("Thanks Alma!")
+			post("Thanks AlmaLearn!")
 			a.navigate("")
 			settle(300 * time.Millisecond)
 			inTeam()

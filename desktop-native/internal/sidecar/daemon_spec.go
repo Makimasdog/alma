@@ -18,7 +18,7 @@ import (
 var (
 	// ErrDaemonNotBundled is returned when background daemon installation is
 	// attempted from a development checkout rather than a packaged app bundle.
-	ErrDaemonNotBundled = errors.New("background daemon requires a packaged Alma app bundle")
+	ErrDaemonNotBundled = errors.New("background daemon requires a packaged AlmaLearn app bundle")
 	// ErrDaemonAppImage is returned when Alma is running from a transient
 	// Linux AppImage FUSE mount that vanishes once the GUI quits.
 	ErrDaemonAppImage = errors.New("background daemon is not supported from a temporary AppImage mount; install the .deb or .rpm package")

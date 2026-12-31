@@ -6,13 +6,13 @@ import (
 	"runtime"
 )
 
-// alma-screen.exe (cmd/almascreen) goes next to Alma.exe on Windows: the
+// alma-screen.exe (cmd/almascreen) goes next to AlmaLearn.exe on Windows: the
 // Alma Screen service that shows Windows' lock screen and UAC prompts to
 // the phone and unlocks it (internal/secdesk). Settings → Remote Access →
 // Unlock from phone installs it (elevated) under Program Files; the
 // uninstaller removes it.
 
-// ws1Stage builds alma-screen.exe into res (next to Alma.exe) and signs it.
+// ws1Stage builds alma-screen.exe into res (next to AlmaLearn.exe) and signs it.
 func (p *packer) ws1Stage(res string) error {
 	if p.goos != "windows" {
 		return nil

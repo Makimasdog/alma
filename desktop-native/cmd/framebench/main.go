@@ -19,7 +19,7 @@ func main() {
 	a := app.New()
 	mygo.App.WhenReady(func() {
 		win := mygo.NewWindow(mygo.WindowOptions{
-			Title: "Alma frame bench", Width: 1440, Height: 900,
+			Title: "AlmaLearn frame bench", Width: 1440, Height: 900,
 			TitleBarStyle: mygo.TitleBarHidden,
 			Content:       ui.View(a.View),
 		})

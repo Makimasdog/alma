@@ -119,11 +119,11 @@ func (s *Server) goBashBlockFor(ctx context.Context, db *sql.DB, threadID string
 }
 
 // bashScratchDir is almaScratchDir(): ALMA_USER_DATA_DIR (else
-// ~/.config/alma)/scratch, made when missing; os.tmpdir() when it can't be.
+// ~/.config/almalearn)/scratch, made when missing; os.tmpdir() when it can't be.
 func bashScratchDir(e *orderedEnv, home string) string {
 	base := e.get("ALMA_USER_DATA_DIR")
 	if base == "" {
-		base = filepath.Join(home, ".config", "alma")
+		base = filepath.Join(home, ".config", "almalearn")
 	}
 	dir := filepath.Join(base, "scratch")
 	if os.MkdirAll(dir, 0o777) == nil {
@@ -370,13 +370,13 @@ func bashRtk(ctx context.Context, db *sql.DB, e *orderedEnv, home, resources, di
 	bin := filepath.Join(dir, "rtk")
 	dataDir := ""
 	if runtime.GOOS == "darwin" {
-		dataDir = filepath.Join(home, "Library", "Application Support", "alma")
+		dataDir = filepath.Join(home, "Library", "Application Support", "almalearn")
 	} else {
 		base := e.get("XDG_DATA_HOME")
 		if base == "" {
 			base = filepath.Join(home, ".local", "share")
 		}
-		dataDir = filepath.Join(base, "alma")
+		dataDir = filepath.Join(base, "almalearn")
 	}
 	return &nodebridge.TurnNativeRtk{Prefix: shellQuoteSingle(bin) + " ", DBPath: filepath.Join(dataDir, "rtk-tracking.db"), Binary: bin}
 }

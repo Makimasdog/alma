@@ -28,7 +28,7 @@ const (
 	// SystemdUnitName is the Linux systemd user unit filename.
 	SystemdUnitName = "alma-server.service"
 	// DefaultPort is the default Alma API port.
-	DefaultPort = 23001
+	DefaultPort = 23101
 )
 
 // ErrUnsupported is returned on platforms without a managed background daemon
@@ -120,17 +120,17 @@ func defaultDataDirFor(goos, home string, getenv func(string) string) string {
 	}
 	switch goos {
 	case "darwin":
-		return filepath.Join(home, "Library", "Application Support", "alma")
+		return filepath.Join(home, "Library", "Application Support", "almalearn")
 	case "windows":
 		if a := getenv("APPDATA"); a != "" {
-			return filepath.Join(a, "alma")
+			return filepath.Join(a, "almalearn")
 		}
-		return filepath.Join(home, "AppData", "Roaming", "alma")
+		return filepath.Join(home, "AppData", "Roaming", "almalearn")
 	default:
 		if x := getenv("XDG_CONFIG_HOME"); x != "" {
-			return filepath.Join(x, "alma")
+			return filepath.Join(x, "almalearn")
 		}
-		return filepath.Join(home, ".config", "alma")
+		return filepath.Join(home, ".config", "almalearn")
 	}
 }
 
@@ -522,7 +522,7 @@ func RenderSystemdUnit(spec Spec) (string, error) {
 
 	var b strings.Builder
 	b.WriteString("[Unit]\n")
-	b.WriteString("Description=Alma Background Server\n")
+	b.WriteString("Description=AlmaLearn Background Server\n")
 	b.WriteString("After=network-online.target\n\n")
 	b.WriteString("[Service]\n")
 	b.WriteString("Type=simple\n")

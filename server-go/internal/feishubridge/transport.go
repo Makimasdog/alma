@@ -1037,7 +1037,7 @@ func mediaDir() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(home, ".config", "alma", "groups", "media"), nil
+	return filepath.Join(home, ".config", "almalearn", "groups", "media"), nil
 }
 
 // download is downloadMessageResource: the message's resource through

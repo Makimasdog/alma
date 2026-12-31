@@ -20,7 +20,7 @@ func botIMBenchRoom(tb testing.TB, n int) (*App, *threadState) {
 	a.botsEnsureMaps()
 	const thread = "th_room_bench"
 	a.bots.rooms = []api.BotRoom{{ThreadID: thread, Title: "Room", Mode: "group", Members: []api.BotRoomMember{
-		{BotID: "alma", Slug: "alma", Name: "Alma", Color: "#d97757", Role: "member", Enabled: true},
+		{BotID: "alma", Slug: "alma", Name: "AlmaLearn", Color: "#d97757", Role: "member", Enabled: true},
 		{BotID: "designer", Slug: "designer", Name: "Designer", Color: "#c084fc", Role: "member", Enabled: true},
 	}}}
 	ts := a.state(thread)

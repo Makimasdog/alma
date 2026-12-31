@@ -20,7 +20,7 @@ import (
 // electron-builder's names (nupdate/z1_latest.go), and each package is
 // made to install over the Electron one:
 //
-//   - macOS: the same bundle identifier (com.yetone.alma), Alma.app, signed
+//   - macOS: the same bundle identifier (com.yetone.alma), AlmaLearn.app, signed
 //     by the same team, so Squirrel.Mac's designated requirement check
 //     passes; ShipIt replaces the whole bundle.
 //   - Windows: NsisUpdater runs the installer with `--updated /S
@@ -55,7 +55,7 @@ type z1Opts struct {
 
 // z1Flags registers the z1 flags (before flag.Parse).
 func (p *packer) z1Flags() {
-	flag.BoolVar(&p.z1.takeover, "electron-takeover", os.Getenv("ALMA_ELECTRON_TAKEOVER") != "0", "install over Electron Alma: Windows uses its uninstall entry and folder and removes its files; deb/rpm move /usr/bin/alma from /opt/Alma (default on; ALMA_ELECTRON_TAKEOVER=0 turns it off)")
+	flag.BoolVar(&p.z1.takeover, "electron-takeover", os.Getenv("ALMA_ELECTRON_TAKEOVER") == "1", "install over Electron Alma (default off for AlmaLearn so official Alma is never replaced; ALMA_ELECTRON_TAKEOVER=1 turns it on explicitly)")
 }
 
 // z1RuntimeRel is the bundled Node of a target, relative to the resources.
@@ -135,8 +135,8 @@ func z1PatchExe(src, dst, ver, iconPNG string) error {
 	}
 	var vi version.Info
 	for k, v := range map[string]string{
-		version.FileDescription:  "Alma Server",
-		version.ProductName:      "Alma",
+		version.FileDescription:  "AlmaLearn Server",
+		version.ProductName:      "AlmaLearn",
 		version.CompanyName:      "yetone",
 		version.OriginalFilename: filepath.Base(dst),
 		version.InternalName:     z1ServerName,
@@ -227,7 +227,7 @@ func (p *packer) z1Config(cfg map[string]any) error {
 // Electron install in a folder the user chose (HKCU\Software\<guid>
 // InstallLocation; Electron's uninstall entry has none) is installed over
 // there. z1Install: Electron's files and key go; its desktop and
-// taskbar shortcuts stay (they point at $INSTDIR\Alma.exe and carry
+// taskbar shortcuts stay (they point at $INSTDIR\AlmaLearn.exe and carry
 // Electron's AppUserModelID, com.yetone.alma, which the native app sets
 // too: internal/app/fa6_aumid_windows.go); on
 // --force-run (NsisUpdater's quitAndInstall(isSilent, isForceRunAfter))
@@ -251,7 +251,7 @@ const z1NSIS = `
 !macro z1Install
   Push $R0
   Push $R1
-  Delete "$INSTDIR\Uninstall Alma.exe"
+  Delete "$INSTDIR\Uninstall AlmaLearn.exe"
   Delete "$INSTDIR\chrome_100_percent.pak"
   Delete "$INSTDIR\chrome_200_percent.pak"
   Delete "$INSTDIR\resources.pak"
@@ -278,7 +278,7 @@ const z1NSIS = `
   ClearErrors
   ${GetOptions} $R0 "--force-run" $R1
   IfErrors z1_no_run
-  Exec '"$INSTDIR\Alma.exe"'
+  Exec '"$INSTDIR\AlmaLearn.exe"'
   z1_no_run:
   Pop $R1
   Pop $R0

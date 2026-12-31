@@ -53,7 +53,7 @@ func z3WebContent(t *testing.T, since time.Time) (n int, mb float64) {
 
 // TestZ3RealBrowserTabsSleep: browser tabs opened in seven chats, none of
 // them on screen, kept seven WebContent processes for as long as the app
-// ran (X: @PZzJMtKm1y73207: 7 × "Alma Web Content", 5 GB, out of
+// ran (X: @PZzJMtKm1y73207: 7 × "AlmaLearn Web Content", 5 GB, out of
 // application memory). The sweep leaves the three seen last, and none once
 // they have been hidden for bpHiddenTTL.
 func TestZ3RealBrowserTabsSleep(t *testing.T) {

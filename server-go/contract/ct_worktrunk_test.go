@@ -14,11 +14,11 @@ var worktrunkStatusShape = obj{
 }
 
 // wtSandboxHome is the server's HOME (the harness sandbox), from the
-// personal skills dir it reports ($HOME/.config/alma/skills).
+// personal skills dir it reports ($HOME/.config/almalearn/skills).
 func wtSandboxHome(t *testing.T, c *ctClient) string {
 	t.Helper()
 	p := str(c.get("/api/skills-path").Want(200).Obj()["personalPath"])
-	home := strings.TrimSuffix(p, filepath.Join(".config", "alma", "skills"))
+	home := strings.TrimSuffix(p, filepath.Join(".config", "almalearn", "skills"))
 	if home == p || home == "" {
 		t.Fatalf("cannot derive the sandbox HOME from skills path %q", p)
 	}

@@ -60,7 +60,7 @@ func TestE2ImeEnter(t *testing.T) {
 	}
 }
 
-// Team's "Ask Alma" default: on unless the user has their own chat model
+// Team's "Ask AlmaLearn" default: on unless the user has their own chat model
 // (TeamPage: askTeamAlma ?? (settings ? !hasOwnModel : false)). It gates
 // on settings.chat.defaultModel, not on the models list.
 func TestE2TeamAskGate(t *testing.T) {

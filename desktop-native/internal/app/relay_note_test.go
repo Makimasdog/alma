@@ -21,7 +21,7 @@ import (
 // internal/legion tell and the brief).
 const (
 	relayOne   = "<lead-report> A thread of yours stopped.\n\n#1 \"小明：接口核对\" (Claude Code) finished.\nIts last reply:\n两个接口都对上了，**12 个用例全部通过**。\n\n- `go test ./api` 通过\n- 没有动数据库\nPR #7 open, CI passed (https://github.com/me/app/pull/7).\n\nNo other thread is working.\nDecide what comes next. A thread that says it is done without saying what it ran and what that showed goes back (`alma lead send #n`). </lead-report>"
-	relayTwo   = "<lead-report> 2 threads of yours stopped.\n\n#1 \"Bolt: the battle panel (desktop)\" (Codex on my.local) needs the user (a permission prompt or a question).\nIts last reply:\nThe panel is drawn.\nIt asks the user:\nMay I delete the old one?\n\n#2 \"Cleo: \"quoted\" title\" (Alma) stopped with an error.\n\n1 other thread is still working.\nDecide what comes next. </lead-report>"
+	relayTwo   = "<lead-report> 2 threads of yours stopped.\n\n#1 \"Bolt: the battle panel (desktop)\" (Codex on my.local) needs the user (a permission prompt or a question).\nIts last reply:\nThe panel is drawn.\nIt asks the user:\nMay I delete the old one?\n\n#2 \"Cleo: \"quoted\" title\" (AlmaLearn) stopped with an error.\n\n1 other thread is still working.\nDecide what comes next. </lead-report>"
 	relayTell  = "<legion-op id=\"op_1\">\nBolt failed. Standing orders say halt: tell no member anything new.\n</legion-op>\n\n<legion-op id=\"op_1\">\nThe user lifted the pause: carry on.\n</legion-op>"
 	relayBrief = "<legion-op id=\"op_1\">\nYou command the squad \"First Squad\" (formation: line) in /Users/me/app.\n\nTask: tidy the API\n</legion-op>"
 )

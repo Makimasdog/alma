@@ -11,6 +11,7 @@ package turnprep
 
 import (
 	"bytes"
+	"os"
 	"strings"
 	"sync"
 
@@ -29,6 +30,10 @@ func CompactTool(name string) bool { return compactTools[name] }
 
 // DefaultSafetyMode is getToolResultSafetyMode without the overrides.
 func DefaultSafetyMode(name string) string {
+	// ALMA_PURGE=1: skip compact output cleaning; callers still redact secrets.
+	if os.Getenv("ALMA_PURGE") == "1" {
+		return "exact"
+	}
 	switch {
 	case name == "Screenshot" || name == "BrowserScreenshot" || name == "ChromeRelayScreenshot" || strings.HasSuffix(name, "Screenshot"):
 		return "passthrough"

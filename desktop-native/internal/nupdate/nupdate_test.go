@@ -414,7 +414,7 @@ func TestCheckRefusesElectronFeed(t *testing.T) {
 	target, exe := fakeApp(t, t.TempDir(), "1.0.0")
 	ff := newFakeFeed(t, "9.9.9", "", []byte("x"), []byte("x"))
 	u := &Updater{Config: testConfig(ff, target, exe, "1.0.0")}
-	if _, err := u.Check(context.Background()); err == nil || !strings.Contains(err.Error(), "not a alma-native feed") {
+	if _, err := u.Check(context.Background()); err == nil || !strings.Contains(err.Error(), "not a almalearn-native feed") {
 		t.Fatalf("feed without the product marker: %v", err)
 	}
 }

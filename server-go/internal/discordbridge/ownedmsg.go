@@ -365,7 +365,7 @@ func (b *Bot) attachments(m *jsonx.Object, channelID, prefix string, images, aud
 
 func mediaDir() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".config", "alma", "groups", "media")
+	return filepath.Join(home, ".config", "almalearn", "groups", "media")
 }
 
 // fetchAll is networkFetch(url) + arrayBuffer(): any status.

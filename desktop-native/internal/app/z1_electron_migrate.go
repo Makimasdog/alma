@@ -40,7 +40,7 @@ var z1ElectronUserData = func() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(d, "alma")
+	return filepath.Join(d, "almalearn")
 }
 
 // z1NativeUserData is mygo's PathUserData (UserConfigDir/Alma): the same

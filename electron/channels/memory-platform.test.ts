@@ -29,9 +29,9 @@ describe('isMemoryGuest', () => {
     beforeEach(() => {
         const dir = mkdtempSync(join(tmpdir(), 'alma-owner-'));
         process.env.HOME = dir;
-        mkdirSync(join(dir, '.config/alma/people'), { recursive: true });
-        writeFileSync(join(dir, '.config/alma/USER.md'), '---\ntelegram_id: 1\n---\n');
-        writeFileSync(join(dir, '.config/alma/people/ann.md'), '---\ntelegram_id: 1\ndiscord_id: "2"\n---\n');
+        mkdirSync(join(dir, '.config/almalearn/people'), { recursive: true });
+        writeFileSync(join(dir, '.config/almalearn/USER.md'), '---\ntelegram_id: 1\n---\n');
+        writeFileSync(join(dir, '.config/almalearn/people/ann.md'), '---\ntelegram_id: 1\ndiscord_id: "2"\n---\n');
     });
     afterEach(() => {
         process.env.HOME = home;

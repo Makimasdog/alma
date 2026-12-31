@@ -173,7 +173,7 @@ func TestSlwLiveWindowMinimised(t *testing.T) {
 	if os.Getenv("ALMA_SLW_LIVE") == "" {
 		t.Skip("ALMA_SLW_LIVE not set")
 	}
-	title := "Alma slw live test " + strconv.Itoa(os.Getpid())
+	title := "AlmaLearn slw live test " + strconv.Itoa(os.Getpid())
 	hwnd := make(chan uintptr, 1)
 	quit := make(chan struct{})
 	go func() {

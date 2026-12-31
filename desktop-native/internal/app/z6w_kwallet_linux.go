@@ -14,12 +14,12 @@ import (
 // the desktop picks the backend (kwallet for KDE 4, kwallet5 for Plasma 5,
 // kwallet6 for Plasma 6), and the "v11" password lives in the network
 // wallet, folder "Chromium Keys", entry "Chromium Safe Storage", read over
-// the session bus as the app (Electron passes its name, "Alma").
+// the session bus as the app (Electron passes its name, "AlmaLearn").
 
 const (
 	z6wKWFolder = "Chromium Keys"
 	z6wKWEntry  = "Chromium Safe Storage"
-	z6wKWApp    = "Alma"
+	z6wKWApp    = "AlmaLearn"
 )
 
 var z6wGetenv = os.Getenv

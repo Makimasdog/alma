@@ -34,7 +34,7 @@ func TestCtPTCStatsSeeded(t *testing.T) {
 	home := filepath.Dir(data)
 	p := filepath.Join(home, ".local", "share", "alma", "ptc-stats.json")
 	if runtime.GOOS == "darwin" {
-		p = filepath.Join(home, "Library", "Application Support", "alma", "ptc-stats.json")
+		p = filepath.Join(home, "Library", "Application Support", "almalearn", "ptc-stats.json")
 	}
 	if _, err := os.Stat(p); err != nil {
 		t.Skipf("no seeded %s", p)

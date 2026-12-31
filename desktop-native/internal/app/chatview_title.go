@@ -148,7 +148,7 @@ func (a *App) cvNavLabel(back bool) string {
 }
 
 // cvTitleCenter is the TitleBar's centered column: the collapsed thread
-// title over ThreadMetaSummary in a thread, the "Alma" heading at home.
+// title over ThreadMetaSummary in a thread, the "AlmaLearn" heading at home.
 // Both fade and rise in over 500ms ease-out while the sidebar is hidden.
 func (a *App) cvTitleCenter(c *ui.Context, p *theme.Palette) {
 	collapsed := !a.sidebarShown
@@ -163,7 +163,7 @@ func (a *App) cvTitleCenter(c *ui.Context, p *theme.Palette) {
 			return
 		}
 		col.Children(func() {
-			h := ui.Text(c.Key("cv-home-h1"), i18n.T("app.name", "Alma")).FontSize(textSm).LineHeight(lhSm).FontWeight(500).TextColor(p.Foreground)
+			h := ui.Text(c.Key("cv-home-h1"), i18n.T("app.name", "AlmaLearn")).FontSize(textSm).LineHeight(lhSm).FontWeight(500).TextColor(p.Foreground)
 			ui.MarkBlock(h, false) // z6: an <h1>, a capture candidate even while faded out
 			v := h.AnimateWith(cvTitleKey{}, boolf(collapsed), cvTitleDur, twEaseOut)
 			if v < 1 {

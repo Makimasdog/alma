@@ -343,13 +343,13 @@ func TriageMemoryQuery(m InboundMessage) string {
 	return strings.Join(parts, "\n")
 }
 
-// UserProfile is ~/.config/alma/USER.md, or "" (USER_PROFILE_PATH).
+// UserProfile is ~/.config/almalearn/USER.md, or "" (USER_PROFILE_PATH).
 var UserProfile = func() string {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return ""
 	}
-	b, err := os.ReadFile(filepath.Join(home, ".config", "alma", "USER.md"))
+	b, err := os.ReadFile(filepath.Join(home, ".config", "almalearn", "USER.md"))
 	if err != nil {
 		return ""
 	}

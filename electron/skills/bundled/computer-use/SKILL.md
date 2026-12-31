@@ -254,4 +254,4 @@ and extended for Chinese apps:
 | `ref_stale` / `element_not_found`          | Re-run `get_app_state`.                                                |
 | `action_unsupported`                       | Element has no AXPress. `strategy: "physical"` routes via CGEvent.     |
 | Element snap looks empty on Slack / VS Code / Electron | Re-run `get_app_state` once; `AXEnhancedUserInterface` takes a snap to take effect. |
-| `computer-use__*` tools not listed         | Restart Alma to pick up the MCP config. Check `~/.config/alma/mcp.json`. |
+| `computer-use__*` tools not listed         | Restart Alma to pick up the MCP config. Check `~/.config/almalearn/mcp.json`. |

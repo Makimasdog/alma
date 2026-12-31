@@ -187,17 +187,17 @@ func dataDir(goos string, getenv func(string) string) string {
 	}
 	switch goos {
 	case "darwin":
-		return filepath.Join(home, "Library", "Application Support", "alma")
+		return filepath.Join(home, "Library", "Application Support", "almalearn")
 	case "windows":
 		if v := getenv("APPDATA"); v != "" {
-			return filepath.Join(v, "alma")
+			return filepath.Join(v, "almalearn")
 		}
-		return filepath.Join(home, "AppData", "Roaming", "alma")
+		return filepath.Join(home, "AppData", "Roaming", "almalearn")
 	}
 	if v := getenv("XDG_CONFIG_HOME"); v != "" {
-		return filepath.Join(v, "alma")
+		return filepath.Join(v, "almalearn")
 	}
-	return filepath.Join(home, ".config", "alma")
+	return filepath.Join(home, ".config", "almalearn")
 }
 
 // SocketPath is defaultSocketPath: one socket per helper binary,

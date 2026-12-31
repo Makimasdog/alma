@@ -64,7 +64,7 @@ type m12Opts struct {
 
 // m12Flags registers -check-macos-min (before flag.Parse).
 func (p *packer) m12Flags() {
-	flag.StringVar(&p.m12.checkApp, "check-macos-min", "", "only check a built Alma.app: every Mach-O in it runs on the app's LSMinimumSystemVersion (m12LateBinaries excepted)")
+	flag.StringVar(&p.m12.checkApp, "check-macos-min", "", "only check a built AlmaLearn.app: every Mach-O in it runs on the app's LSMinimumSystemVersion (m12LateBinaries excepted)")
 }
 
 // m12Parsed runs -check-macos-min.

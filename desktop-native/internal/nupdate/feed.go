@@ -23,7 +23,7 @@ import (
 )
 
 // Product is the `product:` every native feed carries.
-const Product = "alma-native"
+const Product = "almalearn-native"
 
 // DefaultChannel is the channel native builds use unless the packager or
 // ALMA_UPDATE_CHANNEL names another.
